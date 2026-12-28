@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ashfalls: banner</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 512px; }
+  .title { position: absolute; left: 590px; top: 2px; }
+  .wordmark { font-size: 244px; --o: 8px; }
+  .tagline {
+    position: absolute; left: 600px; top: 252px;
+    font: 500 34px/1.3 'Pixelify Sans', sans-serif;
+    color: var(--ash);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink), 4px 4px 0 var(--ink), -4px 4px 0 var(--ink);
+  }
+  .tagline b { color: var(--lamp); font-weight: 500; }
+  .chips { position: absolute; left: 600px; top: 362px; display: flex; gap: 16px; }
+  .chip { font-size: 22px; }
+  .chip.lts { color: var(--ink); background: var(--lamp); box-shadow: inset 0 4px 0 var(--lamp-light), 0 4px 0 var(--ink); }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back">Ashfalls</span>
+      <span class="front"><i class="ash">Ash</i><i class="ember">falls</i></span>
+    </div>
+    <div class="tagline">When the sky turns grey, the land goes under.<br><b>Hang up a lantern and wait out the storm!</b></div>
+    <div class="chips"><span class="chip">Fabric</span><span class="chip">Forge</span><span class="chip">NeoForge</span><span class="chip lts">LTS</span></div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, draw, S, frame, scaled, heights, haze, flakes, ridge, volcano, plume, sun, ashGround, cottage, lampPost, mix, ready } = PX;
+  const W = 200, H = 64, SCALE = 8;
+  const art = canvas(W, H);
+  const c = art.getContext('2d', { willReadFrequently: true });
+
+  // The storm sky: charcoal overhead, rust where the light still gets through.
+  vGradient(c, 0, 0, W, H, [C.r0, C.r1, C.r2, C.r3, C.r4, C.r5]);
+  const inside = frame(c, W, H, 4, C.ink, null);
+  const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+
+  // A dim red sun over the rooftops.
+  sun(c, 58, 14, 6.5, inner, [C.r2, C.r3, '#653329', '#84402e']);
+
+  // The volcano beyond the horizon, its plume leaning towards the village.
+  plume(c, 180, 21, 118, 3, 3, 9, 5, inner, [C.r1, C.r2, '#3f2f2c', '#54423d']);
+  glow(c, 180, 40, 40, [C.r3, C.r4, '#6f4236', '#875040', '#a0604a'], inner);
+  glow(c, 180, 22, 12, ['#a0604a', '#b9593a', '#d9693a'], inner);
+  plume(c, 181, 20, 150, 4, 2.5, 7, 11, inner, [C.a1, C.a2, C.a3, C.a4]);
+  const far = heights(W, 23, 50, 2, 1.4), near = heights(W, 6, 53, 1, 1);
+  volcano(c, 180, 53, 31, 26, inner);
+  ridge(c, 1, W - 1, 60, far, '#38262a', '#4a3331', (x, y) => inner(x, y) && (x < 150 || y > 50));
+  ridge(c, 1, W - 1, 60, near, '#2b1d1f', '#3d2a29', inner);
+
+  // Lantern light in the falling ash.
+  const lamp = { x: 57, y: 41 };
+  const floor = heights(W, 17, 58, 1, 1, [[1, 72, 58]]);
+  const air = (x, y) => inner(x, y) && y < floor[x] - 3;
+  glow(c, lamp.x, lamp.y, 22, [C.r4, '#73432f', '#94582f', '#bd7a35', '#e0a047'], air);
+  flakes(c, 2, 2, 196, 52, 40, 80, air, ['#8d7d78', '#75645f', '#5f4f4b']);
+
+  // Ash on the ground, warm where the light falls.
+  const depth = heights(W, 9, 4, 1, 1, [[8, 40, 4]]);
+  ashGround(c, 1, W - 1, H, floor, (x) => depth[x], inner, (x, y, col, k) => {
+    const d = Math.abs(x - lamp.x);
+    return k < 3 && d < 17 ? mix(col, C.lamp, (1 - d / 17) * 0.55) : (k < 4 && x > 160 ? mix(col, C.ember, 0.12) : null);
+  });
+
+  cottage(c, 8, 55, { ash: 3 });
+  lampPost(c, 45, 55, 17, false, 2);
+
+  // Ash in front of everything, away from the text.
+  flakes(c, 2, 2, 70, 56, 3, 34, inner);
+  flakes(c, 150, 2, 48, 54, 8, 26, (x, y) => inner(x, y) && (x > 173 || y < 6) && Math.hypot(x - 180, y - 23) > 5);
+  flakes(c, 72, 2, 92, 8, 12, 10, inner, [C.a6, C.a5, C.a4]);
+
+  frame(c, W, H, 4, C.ink, null);
+  document.getElementById('art').prepend(scaled(art, SCALE));
+  ready();
+</script>
+</body>
+</html>

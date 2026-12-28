@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+### Changed
+
+- New mod icon: a lantern in the ash. The mod plays exactly like 1.2.0
+
 ## 1.2.0
 
 Update the server and every client together. Worlds and settings from 1.0 and 1.1 carry on as they are.

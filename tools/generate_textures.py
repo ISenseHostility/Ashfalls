@@ -507,69 +507,7 @@ def ash_lung():
          "assets/ashfalls/textures/mob_effect/ash_lung.png")
 
 
-def icon():
-    """A volcano at dusk with ash drifting over a village roof."""
-    size = 64
-    rng = random.Random(21)
-    sky = ["#2c211f", "#3a2925", "#4d322a", "#663d2f", "#824a34", "#9c5a3b"]
-    image = Image.new("RGBA", (size, size))
-    for y, x in np.ndindex(size, size):
-        band = y / 46 * len(sky) + (0.5 if (x + y) % 2 else 0) - 0.25
-        image.putpixel((x, y), rgba(sky[int(np.clip(band, 0, len(sky) - 1))]))
-
-    def dot(x, y, color):
-        if 0 <= x < size and 0 <= y < size:
-            image.putpixel((int(x), int(y)), rgba(color))
-
-    # Ash plume leaning with the wind.
-    for step in range(420):
-        t = rng.random()
-        radius = 2.5 + t * 13
-        angle, spread = rng.uniform(0, 6.28), rng.random() ** 0.5
-        cx, cy = 33 + t * 20, 21 - t * 17
-        px, py = cx + np.cos(angle) * radius * spread, cy + np.sin(angle) * radius * spread * 0.7
-        color = "#77706a" if np.sin(angle) < -0.3 else "#5a5450" if np.sin(angle) < 0.4 else "#443f3c"
-        for ox, oy in ((0, 0), (1, 0), (0, 1), (1, 1)):
-            dot(px + ox, py + oy, color)
-    # Mountain.
-    for y in range(20, 52):
-        half = 4 + (y - 20) * 0.62 + ((y - 20) / 13) ** 2
-        for x in range(int(32 - half), int(32 + half) + 1):
-            lit = x < 32 - half * 0.15 + rng.uniform(-1.5, 1.5)
-            dot(x, y, "#4a3f3b" if lit else "#332b29")
-    for x in range(28, 37):
-        dot(x, 20, "#ff9a3d" if 29 < x < 35 else "#d9582b")
-        dot(x, 21, "#d9582b" if x % 3 else "#ff9a3d")
-    lava = 32
-    for y in range(22, 39):
-        lava += rng.choice((-1, 0, 0, 1))
-        dot(lava, y, "#ffb24d" if y < 27 else "#e0622d" if y < 33 else "#9c3a20")
-        if y < 30:
-            dot(lava + 1, y, "#d9582b")
-    # Ash-covered ground.
-    for x in range(size):
-        top = 50 + round(1.6 * np.sin(x / 7) + 0.8 * np.sin(x / 3.1))
-        for y in range(top, size):
-            shade = 4 if y == top else 3 if y < top + 3 else 2 if y < top + 8 else 1
-            dot(x, y, ASH[max(0, shade - (rng.random() < 0.18))])
-    # House with a lit window.
-    for y in range(47, 57):
-        for x in range(8, 21):
-            dot(x, y, "#5a4434" if x not in (8, 14, 20) and y not in (47, 56) else "#3a2b22")
-    for row in range(8):
-        for x in range(6 + row, 23 - row):
-            dot(x, 47 - row, "#8f8983" if x in (6 + row, 7 + row, 22 - row, 21 - row) or row == 7 else "#6f6965")
-    for x, y in ((11, 50), (12, 50), (11, 51), (12, 51), (17, 50), (18, 50), (17, 51), (18, 51)):
-        dot(x, y, "#ffc861")
-    # Falling flakes.
-    for _ in range(85):
-        dot(rng.randrange(size), rng.randrange(size), rng.choice(["#b9b2aa", "#a39d96", "#8f8983"]))
-    big = image.resize((256, 256), Image.NEAREST)
-    save(big, "assets/ashfalls/icon.png")
-    save(big, "ashfalls_logo.png", "forge/common")
-
-
 if __name__ == "__main__":
     for make in (ash, bricks, chiseled_bricks, farmland, withered_crops, ash_pile, cloth_mask, worn_masks,
-                 plaster, smoked_glass, ash_vane, potash, ashen_cloak, worn_cloaks, flakes, light_glow, ash_lung, icon):
+                 plaster, smoked_glass, ash_vane, potash, ashen_cloak, worn_cloaks, flakes, light_glow, ash_lung):
         make()

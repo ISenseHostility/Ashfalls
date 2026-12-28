@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ashfalls: block icon</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+</head>
+<body>
+<div id="art"></div>
+<script>
+  // A block the way an inventory slot shows it: top, left and right face, straight from the in-game textures.
+  const { canvas, textures, ready, param } = PX;
+  const SIZE = 64, FINE = 4;
+  const upper = param('top'), side = param('side', upper);
+  textures([upper, side]).then((tex) => {
+    const cx = 32, y0 = 2, half = 28, rise = 14, tall = 32;
+    // Each face: its origin, the vectors its texture runs along, and how much light it gets.
+    const faces = [
+      { t: tex[upper], o: [cx, y0], u: [half, rise], v: [-half, rise], light: 1 },
+      { t: tex[side], o: [cx - half, y0 + rise], u: [half, rise], v: [0, tall], light: 0.8 },
+      { t: tex[side], o: [cx, y0 + 2 * rise], u: [half, -rise], v: [0, tall], light: 0.62 },
+    ];
+    const art = canvas(SIZE, SIZE), ctx = art.getContext('2d'), out = ctx.createImageData(SIZE, SIZE);
+    for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+      const sum = [0, 0, 0];
+      let n = 0;
+      for (let k = 0; k < FINE * FINE; k++) {
+        const X = x + (k % FINE + 0.5) / FINE, Y = y + (Math.floor(k / FINE) + 0.5) / FINE;
+        for (const f of faces) {
+          const det = f.u[0] * f.v[1] - f.u[1] * f.v[0], dx = X - f.o[0], dy = Y - f.o[1];
+          const s = (dx * f.v[1] - dy * f.v[0]) / det, t = (dy * f.u[0] - dx * f.u[1]) / det;
+          if (s < 0 || s >= 1 || t < 0 || t >= 1) continue;
+          const c = f.t.data[Math.floor(t * f.t.h)][Math.floor(s * f.t.w)] || '#5a5350';
+          n++;
+          [1, 3, 5].forEach((i, j) => { sum[j] += parseInt(c.slice(i, i + 2), 16) * f.light; });
+          break;
+        }
+      }
+      if (n) out.data.set([...sum.map((w) => Math.round(w / n)), Math.round(255 * n / (FINE * FINE))], (y * SIZE + x) * 4);
+    }
+    ctx.putImageData(out, 0, 0);
+    document.getElementById('art').appendChild(art);
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

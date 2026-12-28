@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ashfalls: footer</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 208px; }
+  .center { position: absolute; left: 0; width: 1600px; top: 24px; text-align: center; }
+  .wordmark { font-size: 96px; --o: 6px; }
+  .sub {
+    position: absolute; left: 0; width: 1600px; top: 126px; text-align: center;
+    font: 500 28px/1 'Pixelify Sans', sans-serif; color: var(--ash-dim);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink);
+  }
+  .sub b { color: var(--lamp); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="center"><div class="wordmark">
+      <span class="back">Mind the ash</span>
+      <span class="front"><i class="ash">Mind the</i> <i class="ember">ash</i></span>
+    </div></div>
+    <div class="sub">Psst: your wheat would like a <b>roof</b>.</div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, draw, S, frame, scaled, heights, flakes, ashGround, field, shelter, lampPost, mix, ready } = PX;
+  const W = 200, H = 26, SCALE = 8;
+  const art = canvas(W, H);
+  const c = art.getContext('2d');
+  vGradient(c, 0, 0, W, H, [C.r1, C.r2, C.r3, C.r4]);
+  const inside = frame(c, W, H, 3, C.ink, null);
+  const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+  const floor = heights(W, 5, 24, 0, 0), depth = heights(W, 12, 2, 1, 1, [[8, 42, 1]]);
+  glow(c, 183.5, 13, 21, [C.r4, '#73432f', '#94582f', '#bd7a35'], inner);
+  ashGround(c, 1, W - 1, H, floor, (x) => (x > 9 && x < 41 ? 0 : depth[x]), inner, (x, y, col, k) => {
+    const d = Math.abs(x - 183);
+    return k < 3 && d < 16 ? mix(col, C.lamp, (1 - d / 16) * 0.55) : null;
+  });
+  // Wheat, dry and golden under its roof.
+  field(c, 11, 39, 24, 4, () => false, 9);
+  shelter(c, 9, 32, 24, 13, 2);
+  field(c, 45, 58, 23, 9, () => true, 8);
+  lampPost(c, 172, 22, 13, false, 1);
+  const clear = (x, y) => inner(x, y) && y < 21 && !(x > 7 && x < 43 && y > 5) && (x < 62 || x > 138);
+  flakes(c, 2, 2, 196, 20, 6, 52, clear);
+  frame(c, W, H, 3, C.ink, null);
+  document.getElementById('art').prepend(scaled(art, SCALE));
+  ready();
+</script>
+</body>
+</html>

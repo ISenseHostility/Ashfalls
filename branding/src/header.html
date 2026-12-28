@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ashfalls: section header</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 160px; }
+  .title { position: absolute; left: 200px; top: 26px; }
+  .wordmark { font-size: 100px; --o: 6px; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back"></span>
+      <span class="front"><i class="ash"></i></span>
+    </div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, dither, draw, compose, outline, S, frame, scaled, heights, flakes, mix, textures, ready, param } = PX;
+  const W = 200, H = 20, SCALE = 8;
+  const title = param('title', 'Section');
+  document.querySelector('.back').textContent = title;
+  document.querySelector('.front i').textContent = title;
+
+  Promise.all([document.fonts.ready, textures(['item/ash_vane', 'item/ash_pile'])]).then(([, tex]) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    vGradient(c, 0, 0, W, H, [C.r4, C.r3, C.r2]);
+    const inside = frame(c, W, H, 3, C.ink, null);
+    // Bevel: light from above on the top edge, shadow at the bottom.
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.r6); px(c, x, H - 2, C.r0); }
+
+    // Ash drifts up towards the right, where a lantern still burns.
+    const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 6;
+    const inner = (x, y) => inside(x, y) && x > 0 && y > 1 && x < W - 1 && y < H - 2;
+    const lamp = { x: W - 17, y: 9 };
+    glow(c, lamp.x + 0.5, lamp.y + 1, 19, [C.r4, '#73432f', '#94582f', '#bd7a35'], inner);
+    const bumps = heights(W, title.length * 13 + 7, 0, 1, 1);
+    for (let x = titleEnd; x < W - 1; x++) {
+      const t = Math.min(1, (x - titleEnd) / (W - titleEnd - 24));
+      const top = Math.round(H - 2 - 4.4 * t ** 0.8) + (t > 0.25 && x < W - 26 ? bumps[x] : 0);
+      const warm = Math.max(0, 1 - Math.abs(x - lamp.x) / 18);
+      for (let y = Math.max(top, 3); y < H - 1; y++) {
+        if (!inside(x, y)) continue;
+        const k = y - top, col = k === 0 ? C.a7 : dither(x, y, k / 4, C.a6, C.a4);
+        px(c, x, y, mix(col, C.lamp, warm * 0.5));
+      }
+    }
+    draw(c, S.lantern(), lamp.x - 4, 3);
+    flakes(c, titleEnd + 2, 2, W - titleEnd - 5, H - 6, title.length * 7 + 3, Math.round((W - titleEnd) / 6), (x, y) => inner(x, y) && (Math.abs(x - lamp.x) > 6 || y < 2));
+
+    // Icon on the left.
+    const icons = {
+      flakes: () => S.pile(),
+      star: () => S.star(),
+      cloud: () => S.cloud(),
+      vane: () => outline(tex['item/ash_vane']),
+      block: () => S.block(),
+      table: () => S.craftingTable(),
+      prompt: () => S.prompt(),
+      calendar: () => S.calendar(),
+      gear: () => S.gear(15),
+      puzzle: () => S.puzzle(),
+      question: () => S.question(),
+      hammer: () => S.hammer(),
+      bubble: () => S.bubble(),
+      scroll: () => S.scroll(),
+      painting: () => S.painting(),
+      lantern: () => S.lantern(),
+      arrow: () => {
+        const a = S.arrow(), t = S.tray();
+        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, 0]]);
+      },
+    };
+    const spr = icons[param('icon', 'star')]();
+    const slot = { x: 3, y: 1, w: 18, h: 18 };
+    glow(c, slot.x + slot.w / 2, slot.y + slot.h / 2, 11, [C.r4, C.r5], inner);
+    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2), slot.y + Math.floor((slot.h - spr.h) / 2));
+
+    frame(c, W, H, 3, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>
