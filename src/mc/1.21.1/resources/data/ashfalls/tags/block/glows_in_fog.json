@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:redstone_torch",
+    "minecraft:redstone_wall_torch",
+    "minecraft:jack_o_lantern",
+    "#minecraft:campfires",
+    "#minecraft:candles",
+    "#minecraft:candle_cakes"
+  ]
+}

@@ -16,6 +16,7 @@
     "client.BlockColorsMixin",
     "client.FogRendererMixin",
     "client.MinecraftMixin",
+    "client.ParticleEngineMixin",
     "client.SkyRendererMixin",
     "client.SunMixin"
   ],

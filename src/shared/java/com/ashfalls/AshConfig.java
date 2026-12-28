@@ -83,6 +83,8 @@ public final class AshConfig {
             "Amount of falling ash. 0 turns the particles off.");
     public static final Entry<Double> FOG = number("client.fog_strength", 1, 0, 1,
             "How much storms reduce your view. 0 turns the fog off.");
+    public static final Entry<Double> GLOW = number("client.lantern_glow", 1, 0, 1,
+            "Strength of the glow around lanterns and torches in the fog. 0 turns it off.");
     public static final Entry<Boolean> GREY_FOLIAGE = bool("client.grey_foliage", true,
             "Whether grass and leaves look grey after a storm.");
     public static final Entry<Double> VOLUME = number("client.sound_volume", 1, 0, 1,

@@ -43,6 +43,8 @@ public final class AshContent {
     public static final TagKey<Block> ASH_RESISTANT_CROPS = TagKey.create(Registries.BLOCK, Mc.id("ash_resistant_crops"));
     /** Datapack tag: ash never collects on these blocks. */
     public static final TagKey<Block> ASH_CANNOT_SETTLE_ON = TagKey.create(Registries.BLOCK, Mc.id("ash_cannot_settle_on"));
+    /** Datapack tag: blocks that glow in ash fog while they give light. Lanterns and torches always do. */
+    public static final TagKey<Block> GLOWS_IN_FOG = TagKey.create(Registries.BLOCK, Mc.id("glows_in_fog"));
 
     public static Block ashLayer;
     public static Block ashBlock;

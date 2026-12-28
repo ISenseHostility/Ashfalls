@@ -41,6 +41,7 @@ public final class StormClient {
                 lastPhase = StormPhase.CALM;
                 StormView.reset();
                 AshenFoliage.leave();
+                LanternGlow.leave();
             }
             return;
         }
@@ -52,6 +53,7 @@ public final class StormClient {
         StormView.tick(level.getBrightness(LightLayer.SKY, eyes));
         StormSync storm = StormView.storm();
         AshenFoliage.tick(level, player, storm, minecraft.options.getEffectiveRenderDistance());
+        LanternGlow.tick(level, player);
         if (storm.phase() == StormPhase.ACTIVE && storm.inAsh()) {
             dropAsh(level, player, storm);
         }

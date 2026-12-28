@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+Update the server and every client together. Worlds and settings from 1.0 and 1.1 carry on as they are.
+
+### Added
+
+- Lanterns, torches, campfires, candles and jack o'lanterns glow in ash fog
+- Setting `lantern_glow` changes how strong the glow is or turns it off
+- Block tag `ashfalls:glows_in_fog` for datapacks and other mods
+
 ## 1.1.0
 
 Update the server and every client together. Worlds and settings from 1.0 carry on as they are.

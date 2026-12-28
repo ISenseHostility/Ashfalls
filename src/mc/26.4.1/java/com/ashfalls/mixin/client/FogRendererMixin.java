@@ -19,8 +19,9 @@ abstract class FogRendererMixin {
     private void ashfalls$closeIn(Camera camera, int renderDistance, DeltaTracker time, float darken, ClientLevel level,
             boolean bossFog, CallbackInfoReturnable<FogData> info) {
         float partial = time.getGameTimeDeltaPartialTick(false);
-        StormView.beginFrame(partial);
-        if (camera.getFogType() == FogType.NONE) {
+        boolean inAir = camera.getFogType() == FogType.NONE;
+        StormView.beginFrame(partial, inAir);
+        if (inAir) {
             AshFog.apply(info.getReturnValue(), partial);
         }
     }

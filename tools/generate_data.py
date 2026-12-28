@@ -433,6 +433,8 @@ def tags(layer, plural, modern):
         blocks("minecraft:dirt", mod("ashen_farmland"))
     blocks(mod("ash_resistant_crops"), mc("torchflower_crop"), mc("pitcher_crop"))
     blocks(mod("ash_cannot_settle_on"), mc("ice"), mc("frosted_ice"), mc("barrier"), mc("magma_block"))
+    blocks(mod("glows_in_fog"), mc("redstone_torch"), mc("redstone_wall_torch"), mc("jack_o_lantern"),
+           "#minecraft:campfires", "#minecraft:candles", "#minecraft:candle_cakes")
 
 
 def solidity_tags(layer):

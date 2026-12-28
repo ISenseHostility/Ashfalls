@@ -446,6 +446,25 @@ def flakes():
         save(draw(rows, dict(a="#ffffff", b="#dedede", c="#b4b4b4")), f"assets/ashfalls/textures/particle/ash_flake_{number}.png")
 
 
+def light_glow(size=64):
+    """Halo around a light. The game does not draw anything fainter than a tenth, so the rim thins out into dots."""
+    middle = (size - 1) / 2
+    y, x = np.mgrid[0:size, 0:size]
+    distance = np.hypot(x - middle, y - middle) / (size / 2)
+    # Close to a bell curve, but reaches zero at the edge.
+    glow = 0.62 * np.clip(1 - distance ** 2, 0, 1) ** 3
+    chance = np.random.default_rng(11).uniform(0, 1, glow.shape)
+    # The game also fades the whole halo, so a bit of grain further in keeps the rim soft at any strength.
+    grain = glow / (0.8 + 0.4 * chance)
+    dots = np.minimum(glow / np.maximum(chance, 0.01), 0.14)
+    inner = np.clip((glow - 0.1) / 0.06, 0, 1)
+    solid = np.clip((glow - 0.2) / 0.15, 0, 1)
+    alpha = dots * (1 - inner) + grain * inner * (1 - solid) + glow * inner * solid
+    shade = 0.25 + 0.75 * np.clip(1 - distance, 0, 1)
+    pixels = np.dstack([shade, shade, shade, alpha])
+    save(Image.fromarray(np.uint8(np.round(pixels * 255)), "RGBA"), "assets/ashfalls/textures/particle/light_glow.png")
+
+
 def ash_lung():
     rows = [
         "..................",
@@ -535,5 +554,5 @@ def icon():
 
 if __name__ == "__main__":
     for make in (ash, bricks, chiseled_bricks, farmland, withered_crops, ash_pile, cloth_mask, worn_masks,
-                 plaster, smoked_glass, ash_vane, potash, ashen_cloak, worn_cloaks, flakes, ash_lung, icon):
+                 plaster, smoked_glass, ash_vane, potash, ashen_cloak, worn_cloaks, flakes, light_glow, ash_lung, icon):
         make()

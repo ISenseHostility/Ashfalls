@@ -24,7 +24,7 @@ abstract class FogRendererMixin {
 
     @Inject(method = "setupColor", at = @At("TAIL"))
     private static void ashfalls$tint(Camera camera, float partial, ClientLevel level, int renderDistance, float darken, CallbackInfo info) {
-        StormView.beginFrame(partial);
+        StormView.beginFrame(partial, camera.getFluidInCamera() == FogType.NONE);
         if (StormView.isClear() || camera.getFluidInCamera() != FogType.NONE) {
             return;
         }

@@ -18,6 +18,7 @@ public final class StormView {
 
     private static StormSync storm = StormSync.CALM;
     private static float framePartial;
+    private static boolean inAir = true;
     private static final Glide HAZE = new Glide(0.02F);
     private static final Glide THICKNESS = new Glide(0.02F);
     private static final Glide DARKNESS = new Glide(0.02F);
@@ -72,9 +73,14 @@ public final class StormView {
         OUTDOORS.tick(Math.max(0, Math.min(1, (skyLight - 2) / 9F)));
     }
 
-    /** Remembers how far this frame is between two ticks, for hooks that are not told. */
-    public static void beginFrame(float partial) {
+    /** Remembers how far this frame is between two ticks and whether the camera is in air, for hooks that are not told. */
+    public static void beginFrame(float partial, boolean cameraInAir) {
         framePartial = partial;
+        inAir = cameraInAir;
+    }
+
+    static boolean inAir() {
+        return inAir;
     }
 
     public static float framePartial() {

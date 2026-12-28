@@ -6,14 +6,14 @@ Volcanic ash storms for Minecraft. They darken the sky, bury the land, smother c
 
 | Minecraft | Fabric | Forge | NeoForge |
 |---|---|---|---|
-| 1.20.1 | `ashfalls-fabric-1.1.0+mc1.20.1.jar` | `ashfalls-forge-1.1.0+mc1.20.1.jar` | same file as Forge |
-| 1.21.1 | `ashfalls-fabric-1.1.0+mc1.21.1.jar` | `ashfalls-forge-1.1.0+mc1.21.1.jar` | `ashfalls-neoforge-1.1.0+mc1.21.1.jar` |
-| 26.1.2 | `ashfalls-fabric-1.1.0+mc26.1.2.jar` | `ashfalls-forge-1.1.0+mc26.1.2.jar` | `ashfalls-neoforge-1.1.0+mc26.1.2.jar` |
-| 26.2 | `ashfalls-fabric-1.1.0+mc26.2.jar` | `ashfalls-forge-1.1.0+mc26.2.jar` | `ashfalls-neoforge-1.1.0+mc26.2.jar` |
-| 26.3 | `ashfalls-fabric-1.1.0+mc26.3.jar` | `ashfalls-forge-1.1.0+mc26.3.jar` | `ashfalls-neoforge-1.1.0+mc26.3.jar` |
-| 26.4.1 | `ashfalls-fabric-1.1.0+mc26.4.1.jar` | `ashfalls-forge-1.1.0+mc26.4.1.jar` | `ashfalls-neoforge-1.1.0+mc26.4.1.jar` |
+| 1.20.1 | `ashfalls-fabric-1.2.0+mc1.20.1.jar` | `ashfalls-forge-1.2.0+mc1.20.1.jar` | same file as Forge |
+| 1.21.1 | `ashfalls-fabric-1.2.0+mc1.21.1.jar` | `ashfalls-forge-1.2.0+mc1.21.1.jar` | `ashfalls-neoforge-1.2.0+mc1.21.1.jar` |
+| 26.1.2 | `ashfalls-fabric-1.2.0+mc26.1.2.jar` | `ashfalls-forge-1.2.0+mc26.1.2.jar` | `ashfalls-neoforge-1.2.0+mc26.1.2.jar` |
+| 26.2 | `ashfalls-fabric-1.2.0+mc26.2.jar` | `ashfalls-forge-1.2.0+mc26.2.jar` | `ashfalls-neoforge-1.2.0+mc26.2.jar` |
+| 26.3 | `ashfalls-fabric-1.2.0+mc26.3.jar` | `ashfalls-forge-1.2.0+mc26.3.jar` | `ashfalls-neoforge-1.2.0+mc26.3.jar` |
+| 26.4.1 | `ashfalls-fabric-1.2.0+mc26.4.1.jar` | `ashfalls-forge-1.2.0+mc26.4.1.jar` | `ashfalls-neoforge-1.2.0+mc26.4.1.jar` |
 
-Put the jar in the `mods` folder of both the server and every client, and keep them on the same version of the mod. Worlds from 1.0 carry on as they are. Fabric also needs [Fabric API](https://modrinth.com/mod/fabric-api).
+Put the jar in the `mods` folder of both the server and every client, and keep them on the same version of the mod. Worlds from 1.0 and 1.1 carry on as they are. Fabric also needs [Fabric API](https://modrinth.com/mod/fabric-api).
 
 ## Storms
 
@@ -32,6 +32,7 @@ The sky turns rust-grey and the ground rumbles for a minute before the ash start
 - **Ashen Farmland** is what ash turns farmland into. Crops grow 25% faster on it for the next 3 harvests.
 - **Ash Lung** sets in after 60 seconds in the open during an Ashfall or Ashstorm. It slows natural healing and makes sprinting cost more hunger. It clears after 30 seconds under cover.
 - **Grass and leaves** turn grey while ash falls, more so in stronger storms, and get their colour back over 2 days. Leaves without a biome colour, such as cherry, stay as they are.
+- **Lanterns and torches** glow in the fog, more so the thicker it gets, so a lit path is easier to follow. Soul, copper and redstone lights glow in their own colour. Lights indoors or behind a wall do not.
 - **Ashstorms** put out campfires and candles under open sky, and undead do not burn in daylight while one lasts.
 
 ## Blocks and items
@@ -79,7 +80,7 @@ These need operator rights, or cheats in single player.
 
 ## Config
 
-`config/ashfalls.toml` is created on the first start and explains every setting. It covers how often storms come, their length and depth, allowed dimensions and biomes, each difficulty effect, and particles, fog, grey plants and sound for each player.
+`config/ashfalls.toml` is created on the first start and explains every setting. It covers how often storms come, their length and depth, allowed dimensions and biomes, each difficulty effect, and particles, fog, the glow of lights, grey plants and sound for each player.
 
 If the file has a mistake in it, the log names the line, that setting uses its default, and the file is left as it is.
 
@@ -89,6 +90,7 @@ If the file has a mistake in it, the log names the line, that setting uses its d
 |---|---|
 | `ashfalls:ash_resistant_crops` | Crops that keep growing and never wither. Torchflowers and pitcher plants by default |
 | `ashfalls:ash_cannot_settle_on` | Blocks that never collect ash. Ice, magma blocks and barriers by default |
+| `ashfalls:glows_in_fog` | Blocks that glow in ash fog while they give light. Redstone torches, campfires, candles and jack o'lanterns by default. Most lanterns and torches glow without it, also those from other mods |
 
 Crops from other mods are affected if they are in the `minecraft:crops` tag. They are set back in an Ashstorm but never wither, because the mod only knows the seeds of vanilla crops.
 
