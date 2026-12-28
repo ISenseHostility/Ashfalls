@@ -38,8 +38,10 @@ abstract class ParticleEngineMixin {
         Quaternionf turn = camera.rotation();
         Vec3 from = camera.position();
         ashfalls$halos.clear();
-        LanternGlow.draw(from.x, from.y, from.z, partial, (x, y, z, size, red, green, blue, alpha) -> ashfalls$halos.add(
-                layer, x, y, z, turn.x, turn.y, turn.z, turn.w, size, sprite.getU0(), sprite.getU1(), sprite.getV0(), sprite.getV1(),
+        LanternGlow.draw(from.x, from.y, from.z, partial, (x, y, z, size, stage, red, green, blue, alpha) -> ashfalls$halos.add(
+                layer, x, y, z, turn.x, turn.y, turn.z, turn.w, size,
+                sprite.getU(LanternGlow.u(stage, false)), sprite.getU(LanternGlow.u(stage, true)),
+                sprite.getV(LanternGlow.v(stage, true)), sprite.getV(LanternGlow.v(stage, false)),
                 ARGB.colorFromFloat(alpha, red, green, blue), LanternGlow.FULL_BRIGHT));
         particles.add(ashfalls$halos);
     }

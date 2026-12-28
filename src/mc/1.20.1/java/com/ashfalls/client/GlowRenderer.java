@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.Mth;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -39,14 +40,14 @@ public final class GlowRenderer {
         Vector3f corner = new Vector3f();
         BufferBuilder buffer = Tesselator.getInstance().getBuilder();
         buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-        LanternGlow.draw(cameraX, cameraY, cameraZ, partial, (x, y, z, size, red, green, blue, alpha) -> {
+        LanternGlow.draw(cameraX, cameraY, cameraZ, partial, (x, y, z, size, stage, red, green, blue, alpha) -> {
             for (int i = 0; i < 4; i++) {
                 boolean right = i < 2;
                 boolean top = i == 1 || i == 2;
                 // The camera's own axes run from right to left in this version.
                 corner.set(right ? -size : size, top ? size : -size, 0).rotate(rotation);
-                float u = right ? sprite.getU1() : sprite.getU0();
-                float v = top ? sprite.getV0() : sprite.getV1();
+                float u = Mth.lerp(LanternGlow.u(stage, right), sprite.getU0(), sprite.getU1());
+                float v = Mth.lerp(LanternGlow.v(stage, top), sprite.getV0(), sprite.getV1());
                 buffer.vertex(x + corner.x, y + corner.y, z + corner.z)
                         .uv(u, v).color(red, green, blue, alpha).uv2(LanternGlow.FULL_BRIGHT).endVertex();
             }

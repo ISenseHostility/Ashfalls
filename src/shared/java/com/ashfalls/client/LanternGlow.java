@@ -13,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,6 +50,13 @@ public final class LanternGlow {
      * cut off by the ground or the wall a light stands on.
      */
     private static final float CLOSER = 0.45F;
+    /**
+     * The game draws nothing fainter than a tenth, which would cut a faint halo down to a disc with a hard edge.
+     * So the image holds the halo in stages, each {@code STEP} times as strong as the one before.
+     */
+    private static final int COLUMNS = 4;
+    private static final int ROWS = 4;
+    private static final float STEP = 0.75F;
 
     private static final int WARM = 0xFFA24A;
     private static final int SOUL = 0x5CCDDC;
@@ -111,7 +119,26 @@ public final class LanternGlow {
             return false;
         }
         BlockHitResult hit = level.clip(new ClipContext(camera, at, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player));
-        return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(pos);
+        if (hit.getType() == HitResult.Type.MISS) {
+            return true;
+        }
+        if (!hit.getBlockPos().equals(pos)) {
+            return false;
+        }
+        if (light.solid) {
+            // The light of the sky never gets into a solid block, so the side that faces the camera counts.
+            float open = open(pos.relative(hit.getDirection()));
+            if (open == 0) {
+                return false;
+            }
+            light.open = open;
+        }
+        return true;
+    }
+
+    /** How open the sky is, 0 to 1. There is no ash to light up indoors, so the glow fades with the light of the sky. */
+    private static float open(BlockPos pos) {
+        return share((level.getBrightness(LightLayer.SKY, pos) - 3) / 8F);
     }
 
     /** Looks for lights in one of the chunks around the player. */
@@ -147,19 +174,20 @@ public final class LanternGlow {
     }
 
     private static void found(BlockPos pos, BlockState state) {
-        // There is no ash to light up indoors, so the glow fades with the light of the sky.
-        float open = share((level.getBrightness(LightLayer.SKY, pos) - 3) / 8F);
+        float open = open(pos);
         Light light = LIGHTS.get(pos);
         if (light == null) {
-            if (open == 0 || LIGHTS.size() >= MAX_LIGHTS) {
+            if (LIGHTS.size() >= MAX_LIGHTS || open == 0 && !Block.isShapeFullBlock(state.getShape(level, pos))) {
                 return;
             }
             light = new Light();
             LIGHTS.put(pos, light);
         }
-        light.open = open;
         if (light.state != state) {
             light.set(level, pos, state);
+        }
+        if (!light.solid) {
+            light.open = open;
         }
     }
 
@@ -194,21 +222,39 @@ public final class LanternGlow {
             float far = distance / view;
             // Right in front of the eyes, a halo would only wash out the screen.
             float near = share((distance - 0.75F) / 3);
-            float alpha = strength * light.power * light.open * near * share(1 - far * far)
+            float flicker = 0.93F + 0.04F * Mth.sin(time * 0.31F + light.phase) + 0.03F * Mth.sin(time * 0.83F + light.phase * 2);
+            float alpha = strength * light.power * light.open * near * share(1 - far * far) * flicker
                     * Mth.lerp(partial, light.before, light.now) * Mth.lerp(partial, light.sightBefore, light.sight);
-            if (alpha <= 0.05F) {
+            int stage = 0;
+            while (alpha <= STEP && stage < COLUMNS * ROWS) {
+                alpha /= STEP;
+                stage++;
+            }
+            if (stage == COLUMNS * ROWS) {
                 continue;
             }
-            float flicker = 1 + 0.04F * Mth.sin(time * 0.31F + light.phase) + 0.03F * Mth.sin(time * 0.83F + light.phase * 2);
-            canvas.halo(x * CLOSER, y * CLOSER, z * CLOSER, light.size * (0.7F + 0.3F * strength) * flicker * CLOSER,
-                    light.red, light.green, light.blue, alpha);
+            canvas.halo(x * CLOSER, y * CLOSER, z * CLOSER, light.size * (0.7F + 0.3F * strength) * CLOSER,
+                    stage, light.red, light.green, light.blue, alpha);
         }
     }
 
-    /** Draws a square that faces the camera. The position is relative to the camera, {@code size} is half its width. */
+    /** Left or right edge of a stage on the image, 0 to 1. */
+    public static float u(int stage, boolean right) {
+        return (stage % COLUMNS + (right ? 1 : 0)) / (float) COLUMNS;
+    }
+
+    /** Upper or lower edge of a stage on the image, 0 to 1. */
+    public static float v(int stage, boolean top) {
+        return (stage / COLUMNS + (top ? 0 : 1)) / (float) ROWS;
+    }
+
+    /**
+     * Draws a square that faces the camera. The position is relative to the camera, {@code size} is half its width.
+     * {@code stage} says which part of the image goes on it.
+     */
     @FunctionalInterface
     public interface Canvas {
-        void halo(float x, float y, float z, float size, float red, float green, float blue, float alpha);
+        void halo(float x, float y, float z, float size, int stage, float red, float green, float blue, float alpha);
     }
 
     private static final class Light {
@@ -222,7 +268,7 @@ public final class LanternGlow {
         private float green;
         private float blue;
         private float phase;
-        /** How open the sky above is, 0 to 1. */
+        private boolean solid;
         private float open;
         /** Fades in when the light is found and out when it is gone. */
         private float before;
@@ -240,6 +286,7 @@ public final class LanternGlow {
             // Flames sit on top of a torch, but in the middle of a lantern.
             boolean enclosed = state.getBlock() instanceof LanternBlock || box.maxY == 1;
             y = pos.getY() + (enclosed ? (box.minY + box.maxY) / 2 : box.maxY);
+            solid = Block.isShapeFullBlock(shape);
             float brightness = state.getLightEmission() / 15F;
             size = 1.2F + 2.4F * brightness;
             power = 0.4F + 0.6F * brightness;

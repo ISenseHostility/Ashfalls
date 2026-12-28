@@ -446,23 +446,40 @@ def flakes():
         save(draw(rows, dict(a="#ffffff", b="#dedede", c="#b4b4b4")), f"assets/ashfalls/textures/particle/ash_flake_{number}.png")
 
 
-def light_glow(size=64):
-    """Halo around a light. The game does not draw anything fainter than a tenth, so the rim thins out into dots."""
+def light_glow(size=64, columns=4, rows=4):
+    """Halo around a light in 16 stages, each three quarters as strong as the one before. The game does not draw
+    anything fainter than a tenth. So that no halo ends in a hard edge, fainter parts thin out into dots instead."""
     middle = (size - 1) / 2
     y, x = np.mgrid[0:size, 0:size]
     distance = np.hypot(x - middle, y - middle) / (size / 2)
-    # Close to a bell curve, but reaches zero at the edge.
-    glow = 0.62 * np.clip(1 - distance ** 2, 0, 1) ** 3
-    chance = np.random.default_rng(11).uniform(0, 1, glow.shape)
-    # The game also fades the whole halo, so a bit of grain further in keeps the rim soft at any strength.
-    grain = glow / (0.8 + 0.4 * chance)
-    dots = np.minimum(glow / np.maximum(chance, 0.01), 0.14)
-    inner = np.clip((glow - 0.1) / 0.06, 0, 1)
-    solid = np.clip((glow - 0.2) / 0.15, 0, 1)
-    alpha = dots * (1 - inner) + grain * inner * (1 - solid) + glow * inner * solid
-    shade = 0.25 + 0.75 * np.clip(1 - distance, 0, 1)
-    pixels = np.dstack([shade, shade, shade, alpha])
-    save(Image.fromarray(np.uint8(np.round(pixels * 255)), "RGBA"), "assets/ashfalls/textures/particle/light_glow.png")
+    chance = scattered(size)
+    # Still above a tenth when LanternGlow draws a stage at three quarters.
+    dot = 0.14
+    sheet = np.zeros((size * rows, size * columns, 4))
+    for stage in range(columns * rows):
+        # Close to a bell curve, but reaches zero at the edge.
+        glow = 0.62 * 0.75 ** stage * np.clip(1 - distance ** 2, 0, 1) ** 3
+        alpha = np.where(glow >= dot, glow, np.where(chance * dot < glow, dot, 0))
+        shade = 0.25 + 0.75 * np.clip(1 - distance, 0, 1)
+        top, left = stage // columns * size, stage % columns * size
+        sheet[top:top + size, left:left + size] = np.dstack([shade, shade, shade, alpha])
+    save(Image.fromarray(np.uint8(np.round(sheet * 255)), "RGBA"), "assets/ashfalls/textures/particle/light_glow.png")
+
+
+def scattered(size):
+    """Every value from 0 to 1 once, spread so that the pixels below any value lie evenly apart."""
+    y, x = np.mgrid[0:size, 0:size]
+    y, x = np.minimum(y, size - y), np.minimum(x, size - x)
+    push = np.exp(-(x ** 2 + y ** 2) / (2 * 1.9 ** 2))
+    field = np.random.default_rng(11).uniform(0, 0.01, (size, size))
+    order = np.zeros((size, size))
+    taken = np.zeros((size, size), bool)
+    for rank in range(size * size):
+        spot = np.unravel_index(np.argmin(np.where(taken, np.inf, field)), field.shape)
+        taken[spot] = True
+        order[spot] = (rank + 0.5) / (size * size)
+        field += np.roll(push, spot, (0, 1))
+    return order
 
 
 def ash_lung():
