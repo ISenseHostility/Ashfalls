@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ashfalls:ash_block"
+    }
+  ],
+  "result": {
+    "item": "ashfalls:ash_pile",
+    "count": 4
+  }
+}

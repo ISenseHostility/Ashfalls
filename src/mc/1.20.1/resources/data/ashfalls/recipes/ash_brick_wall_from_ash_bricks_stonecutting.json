@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "ashfalls:ash_bricks"
+  },
+  "result": "ashfalls:ash_brick_wall",
+  "count": 1
+}

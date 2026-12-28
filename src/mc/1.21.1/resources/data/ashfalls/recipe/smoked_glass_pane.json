@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "ashfalls:smoked_glass"
+    }
+  },
+  "result": {
+    "id": "ashfalls:smoked_glass_pane",
+    "count": 16
+  }
+}

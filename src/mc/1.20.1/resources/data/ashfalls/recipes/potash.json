@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "ashfalls:ash_pile"
+  },
+  "result": "ashfalls:potash",
+  "experience": 0.1,
+  "cookingtime": 200
+}

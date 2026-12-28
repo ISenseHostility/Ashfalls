@@ -1,0 +1,16 @@
+{
+  "weather.wind": {
+    "subtitle": "subtitles.ashfalls.weather.wind",
+    "sounds": [
+      { "name": "minecraft:item/elytra/elytra_loop", "volume": 0.7 }
+    ]
+  },
+  "weather.rumble": {
+    "subtitle": "subtitles.ashfalls.weather.rumble",
+    "sounds": [
+      "minecraft:ambient/weather/thunder1",
+      "minecraft:ambient/weather/thunder2",
+      "minecraft:ambient/weather/thunder3"
+    ]
+  }
+}

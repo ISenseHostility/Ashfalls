@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "ashfalls:block/ash_bricks",
+    "top": "ashfalls:block/ash_bricks",
+    "side": "ashfalls:block/ash_bricks"
+  }
+}

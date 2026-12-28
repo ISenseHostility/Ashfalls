@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "ashfalls:ashen_cloak"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ashfalls:ashen_cloak"
+      }
+    ]
+  }
+}

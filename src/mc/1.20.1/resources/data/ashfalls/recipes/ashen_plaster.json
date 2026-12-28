@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ASA",
+    "SWS",
+    "ASA"
+  ],
+  "key": {
+    "A": {
+      "item": "ashfalls:ash_pile"
+    },
+    "S": {
+      "item": "minecraft:sand"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "item": "ashfalls:ashen_plaster",
+    "count": 8
+  }
+}

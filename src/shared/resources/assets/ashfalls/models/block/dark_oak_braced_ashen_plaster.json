@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ashfalls:block/dark_oak_braced_ashen_plaster"
+  }
+}

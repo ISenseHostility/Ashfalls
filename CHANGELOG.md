@@ -1,0 +1,25 @@
+# Changelog
+
+## 1.1.0
+
+Update the server and every client together. Worlds and settings from 1.0 carry on as they are.
+
+### Added
+
+- Grass and leaves turn grey while ash falls and recover over 2 days
+- Ash Vane: points into the wind and gives a redstone signal before a storm
+- Ashen Cloak: mobs notice you from 30% less far during a storm
+- Potash: a fertiliser smelted from Ash Piles that works twice on Ashen Farmland
+- Ashen Plaster, plain or with oak, spruce or dark oak beams in two patterns
+- Smoked Glass and Smoked Glass Panes
+- `/ashfall warn <tier>` announces a storm that then starts by itself
+- Settings `foliage_recovery_days`, `ashen_cloak_stealth` and `grey_foliage`
+
+### Changed
+
+- The license is now MIT
+- Ripening a crop with bone meal uses up a harvest of Ashen Farmland. Before, bone meal kept the soil rich forever
+
+## 1.0.0
+
+First release: ash storms in three tiers, ash layers, Ashen Farmland, Withered Crops, Ash Lung, the Cloth Mask and Ash Bricks.

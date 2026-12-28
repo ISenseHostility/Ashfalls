@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "ashfalls:ash_pile"
+    }
+  },
+  "result": {
+    "id": "ashfalls:ash_block",
+    "count": 1
+  }
+}

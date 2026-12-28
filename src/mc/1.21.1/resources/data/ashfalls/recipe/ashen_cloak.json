@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WSW",
+    "AWA",
+    "AWA"
+  ],
+  "key": {
+    "A": {
+      "item": "ashfalls:ash_pile"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "id": "ashfalls:ashen_cloak",
+    "count": 1
+  }
+}

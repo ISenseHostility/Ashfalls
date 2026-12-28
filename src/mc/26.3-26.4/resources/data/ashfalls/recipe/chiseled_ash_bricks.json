@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": "ashfalls:ash_brick_slab"
+  },
+  "result": {
+    "id": "ashfalls:chiseled_ash_bricks",
+    "count": 1
+  }
+}

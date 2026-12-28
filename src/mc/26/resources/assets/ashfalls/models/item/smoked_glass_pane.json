@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": {
+      "sprite": "ashfalls:block/smoked_glass",
+      "force_translucent": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AC",
+    "CA"
+  ],
+  "key": {
+    "A": "ashfalls:ash_pile",
+    "C": "minecraft:clay_ball"
+  },
+  "result": {
+    "id": "ashfalls:ash_bricks",
+    "count": 2
+  }
+}

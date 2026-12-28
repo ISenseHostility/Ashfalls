@@ -1,0 +1,18 @@
+{
+  "values": [
+    "ashfalls:ash_bricks",
+    "ashfalls:chiseled_ash_bricks",
+    "ashfalls:ash_block",
+    "ashfalls:ashen_farmland",
+    "ashfalls:ashen_plaster",
+    "ashfalls:oak_framed_ashen_plaster",
+    "ashfalls:oak_braced_ashen_plaster",
+    "ashfalls:spruce_framed_ashen_plaster",
+    "ashfalls:spruce_braced_ashen_plaster",
+    "ashfalls:dark_oak_framed_ashen_plaster",
+    "ashfalls:dark_oak_braced_ashen_plaster",
+    "ashfalls:smoked_glass",
+    "ashfalls:smoked_glass_pane",
+    "ashfalls:ash_vane"
+  ]
+}

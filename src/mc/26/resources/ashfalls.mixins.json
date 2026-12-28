@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.ashfalls.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockStateBaseMixin",
+    "BoneMealItemMixin",
+    "FoodDataMixin",
+    "LivingEntityMixin",
+    "MobMixin",
+    "ServerLevelMixin"
+  ],
+  "client": [
+    "client.BiomeMixin",
+    "client.BlockColorsMixin",
+    "client.FogRendererMixin",
+    "client.MinecraftMixin",
+    "client.SkyRendererMixin",
+    "client.SunMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

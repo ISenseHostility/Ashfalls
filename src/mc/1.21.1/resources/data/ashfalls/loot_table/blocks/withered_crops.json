@@ -1,0 +1,94 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:wheat_seeds",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "ashfalls:withered_crops",
+                  "properties": {
+                    "seed": "wheat"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:carrot",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "ashfalls:withered_crops",
+                  "properties": {
+                    "seed": "carrots"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:potato",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "ashfalls:withered_crops",
+                  "properties": {
+                    "seed": "potatoes"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:beetroot_seeds",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "ashfalls:withered_crops",
+                  "properties": {
+                    "seed": "beetroots"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:melon_seeds",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "ashfalls:withered_crops",
+                  "properties": {
+                    "seed": "melon"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:pumpkin_seeds",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "ashfalls:withered_crops",
+                  "properties": {
+                    "seed": "pumpkin"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "ashfalls:blocks/withered_crops"
+}

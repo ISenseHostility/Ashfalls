@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#L#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "ashfalls:ashen_plaster"
+    },
+    "L": {
+      "tag": "minecraft:oak_logs"
+    }
+  },
+  "result": {
+    "id": "ashfalls:oak_framed_ashen_plaster",
+    "count": 8
+  }
+}

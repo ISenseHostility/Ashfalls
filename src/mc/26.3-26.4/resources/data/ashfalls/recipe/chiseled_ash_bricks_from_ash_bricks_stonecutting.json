@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ashfalls:ash_bricks",
+  "result": {
+    "id": "ashfalls:chiseled_ash_bricks",
+    "count": 1
+  }
+}

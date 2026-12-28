@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/template_glass_pane_post",
+  "textures": {
+    "pane": {
+      "sprite": "ashfalls:block/smoked_glass",
+      "force_translucent": true
+    },
+    "edge": {
+      "sprite": "ashfalls:block/smoked_glass_pane_top",
+      "force_translucent": true
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "moisture=0": {
+      "model": "ashfalls:block/ashen_farmland"
+    },
+    "moisture=1": {
+      "model": "ashfalls:block/ashen_farmland"
+    },
+    "moisture=2": {
+      "model": "ashfalls:block/ashen_farmland"
+    },
+    "moisture=3": {
+      "model": "ashfalls:block/ashen_farmland"
+    },
+    "moisture=4": {
+      "model": "ashfalls:block/ashen_farmland"
+    },
+    "moisture=5": {
+      "model": "ashfalls:block/ashen_farmland"
+    },
+    "moisture=6": {
+      "model": "ashfalls:block/ashen_farmland"
+    },
+    "moisture=7": {
+      "model": "ashfalls:block/ashen_farmland_moist"
+    }
+  }
+}
