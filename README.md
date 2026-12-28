@@ -6,6 +6,7 @@
 [![Loaders: Fabric, Forge, NeoForge](https://img.shields.io/badge/Loaders-Fabric%20%7C%20Forge%20%7C%20NeoForge-f0632e?style=for-the-badge&labelColor=33221f)](#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f0632e?style=for-the-badge&labelColor=33221f)](LICENSE)
 
+<a href="https://www.curseforge.com/minecraft/mc-mods/ashfalls"><img src="branding/badges/curseforge.png" alt="Download on CurseForge" height="40"></a>
 <a href="#supported-versions"><img src="branding/badges/minecraft-lts.png" alt="Minecraft LTS: 1.20.1, 1.21.1 and 26.x" height="40"></a>
 <a href="LICENSE"><img src="branding/badges/license-mit.png" alt="MIT License" height="40"></a>
 <br>
@@ -134,7 +135,7 @@ The recipe book in the game shows every shape.
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
 
 1. Install [Fabric](https://fabricmc.net/use/), [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/) for your Minecraft version.
-2. Put the Ashfalls jar for that loader and version in your `mods` folder. The file name says which one it is: `ashfalls-<loader>-<mod version>+mc<minecraft version>.jar`.
+2. Download Ashfalls from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/ashfalls/files) and put the jar for that loader and version in your `mods` folder. The file name says which one it is: `ashfalls-<loader>-<mod version>+mc<minecraft version>.jar`.
 3. On Fabric, add [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) as well. Forge and NeoForge need nothing else.
 
 For multiplayer, install it on the server and on every client, and keep them all on the same version of the mod.
