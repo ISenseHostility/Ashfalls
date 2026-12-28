@@ -5,6 +5,7 @@
 [![Minecraft LTS: 1.20.1, 1.21.1, 26.x](https://img.shields.io/badge/Minecraft%20LTS-1.20.1%20%7C%201.21.1%20%7C%2026.x-f0632e?style=for-the-badge&labelColor=33221f)](#supported-versions)
 [![Loaders: Fabric, Forge, NeoForge](https://img.shields.io/badge/Loaders-Fabric%20%7C%20Forge%20%7C%20NeoForge-f0632e?style=for-the-badge&labelColor=33221f)](#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f0632e?style=for-the-badge&labelColor=33221f)](LICENSE)
+[![Downloads on CurseForge](https://img.shields.io/curseforge/dt/1279971?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=33221f&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/ashfalls)
 
 <a href="https://www.curseforge.com/minecraft/mc-mods/ashfalls"><img src="branding/badges/curseforge.png" alt="Download on CurseForge" height="40"></a>
 <a href="#supported-versions"><img src="branding/badges/minecraft-lts.png" alt="Minecraft LTS: 1.20.1, 1.21.1 and 26.x" height="40"></a>
