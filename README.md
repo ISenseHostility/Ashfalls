@@ -282,8 +282,28 @@ The finished jars land in `build/jars`. To build just one, use for example `./gr
 | --- | --- |
 | [`src/`](src) | The mod: shared code, and folders for the parts that differ per loader or Minecraft version |
 | [`targets/`](targets) | One folder per jar. Its `gradle.properties` lists the source folders that go into it |
-| [`tools/`](tools) | Scripts that write the recipes, models, loot tables and tags (`generate_data.py`) and the textures (`generate_textures.py`). Change those, not the files they write |
+| [`tools/`](tools) | Scripts that write the recipes, models, loot tables and tags (`generate_data.py`) and the textures (`generate_textures.py`). Change those, not the files they write. `publish_curseforge.py` uploads the jars |
 | [`branding/`](branding) | Logo, banner, diagrams, headers and badges, rendered from code |
+
+<details>
+<summary><b>Publishing to CurseForge</b></summary>
+<br>
+
+The [`publish-curseforge`](.github/workflows/publish-curseforge.yml) workflow builds every jar and uploads them. It only runs when you start it by hand.
+
+Set it up once:
+
+1. Create an API token on CurseForge, under [API tokens](https://authors.curseforge.com/#/settings/api-tokens), and add it on GitHub as the repository secret `CURSEFORGE_TOKEN` (Settings > Secrets and variables > Actions).
+2. Put the mod's project ID in `curseforge_project_id` in `gradle.properties`. It's in the project's address on [authors.curseforge.com](https://authors.curseforge.com/).
+
+Then, for every release:
+
+1. Raise `mod_version` in `gradle.properties` and describe the changes in [CHANGELOG.md](CHANGELOG.md), under a heading with the same version. That text becomes the changelog on CurseForge.
+2. On GitHub, open Actions > publish-curseforge > Run workflow. Tick **Dry run** first if you only want to see what it would upload.
+
+If some files fail, start a new run and pick only the Minecraft version and loader that failed. "Re-run jobs" would upload the others twice.
+
+</details>
 
 <a name="support"></a>
 <img src="branding/headers/support.png" alt="Support" width="100%">
