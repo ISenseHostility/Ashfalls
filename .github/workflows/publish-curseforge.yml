@@ -82,8 +82,9 @@ jobs:
         with:
           java-version: 25
           distribution: temurin
+      # Three workers can need more than the 16 GB of memory this machine has.
       - name: Build every jar
-        run: ./gradlew collectJars --max-workers=3 --console=plain
+        run: ./gradlew collectJars --max-workers=2 --console=plain
       - name: Keep the jars
         uses: actions/upload-artifact@v7
         with:
