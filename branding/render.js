@@ -11,6 +11,8 @@
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
+const { GIFEncoder } = require('gifenc');
+const { PNG } = require('pngjs');
 
 const ROOT = __dirname;
 const REPO = path.resolve(ROOT, '..');
@@ -56,6 +58,7 @@ const blocks = [
 const ASSETS = '../src/shared/resources/assets/ashfalls';
 const jobs = [
   { page: 'icon.html', query: { scale: 16 }, out: 'icon.png' },
+  { page: 'icon.html', query: { scale: 16 }, out: 'icon.gif', frames: 24, delay: 80 },
   { page: 'icon.html', query: { scale: 8 }, out: ASSETS + '/icon.png' },
   { page: 'icon.html', query: { scale: 8 }, out: '../src/forge/common/resources/ashfalls_logo.png' },
   { page: 'logo.html', out: 'logo.png' },
@@ -68,6 +71,29 @@ const jobs = [
   ...items.map((item) => ({ page: 'item.html', query: { texture: 'item/' + item }, out: `items/${item}.png` })),
   ...blocks.map(([block, q]) => ({ page: 'block.html', query: q, out: `items/${block}.png` })),
 ];
+
+/** Puts PNG frames into one looping GIF. Pixels that stay the same are left out, which keeps the file small. */
+function gif(shots, delay) {
+  const frames = shots.map((shot) => PNG.sync.read(shot));
+  const { width, height } = frames[0];
+  // One palette for the whole loop, with the exact colours of the art. Entry 0 is see-through.
+  const colors = new Map();
+  const indexed = frames.map(({ data }) => Array.from({ length: width * height }, (_, p) => {
+    if (data[p * 4 + 3] < 128) return 0;
+    const rgb = data.readUIntBE(p * 4, 3);
+    if (!colors.has(rgb)) colors.set(rgb, colors.size + 1);
+    return colors.get(rgb);
+  }));
+  if (colors.size > 255) throw new Error(`a GIF holds 255 colours, not ${colors.size}`);
+  const palette = [[0, 0, 0], ...[...colors.keys()].map((rgb) => [rgb >> 16, (rgb >> 8) & 255, rgb & 255])];
+  const encoder = GIFEncoder();
+  indexed.forEach((frame, number) => {
+    const changed = Uint8Array.from(frame, (color, p) => (number && color === indexed[number - 1][p] ? 0 : color));
+    encoder.writeFrame(changed, width, height, { palette: number ? undefined : palette, delay, transparent: true, transparentIndex: 0, dispose: 1, repeat: 0 });
+  });
+  encoder.finish();
+  return Buffer.from(encoder.bytes());
+}
 
 (async () => {
   const filter = process.argv[2];
@@ -86,14 +112,19 @@ const jobs = [
     page.on('console', (m) => { if (m.type() === 'error') error = m.text(); });
     for (let job; (job = queue.shift());) {
       error = null;
-      const url = new URL('file://' + path.join(ROOT, 'src', job.page));
-      for (const [k, v] of Object.entries(job.query || {})) url.searchParams.set(k, v);
       const out = path.resolve(ROOT, job.out);
       try {
-        await page.goto(url.href);
-        await page.waitForSelector('body[data-ready="1"]', { timeout: 8000 });
+        const shots = [];
+        for (let frame = 0; frame < (job.frames || 1); frame++) {
+          const url = new URL('file://' + path.join(ROOT, 'src', job.page));
+          for (const [k, v] of Object.entries(job.query || {})) url.searchParams.set(k, v);
+          if (job.frames) url.searchParams.set('frame', frame);
+          await page.goto(url.href);
+          await page.waitForSelector('body[data-ready="1"]', { timeout: 8000 });
+          shots.push(await page.locator('#art').screenshot({ omitBackground: true }));
+        }
         fs.mkdirSync(path.dirname(out), { recursive: true });
-        await page.locator('#art').screenshot({ path: out, omitBackground: true });
+        fs.writeFileSync(out, job.frames ? gif(shots, job.delay) : shots[0]);
       } catch (e) {
         error = error || e.message;
       }

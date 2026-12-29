@@ -5,6 +5,7 @@ Everything here is rendered from code: small HTML pages draw pixel art on a canv
 | File | Size | Used for |
 | --- | --- | --- |
 | [`icon.png`](icon.png) | 512×512 | Project icon on CurseForge. A 256×256 copy is the mod's icon in the game |
+| [`icon.gif`](icon.gif) | 512×512 | The same icon, animated. Its first frame is `icon.png` |
 | [`logo.png`](logo.png) | 872×300 | Icon and name side by side, on a transparent background |
 | [`banner.png`](banner.png) | 1600×512 | Top of the README and the CurseForge page |
 | [`storms.png`](storms.png) | 1600×640 | The three kinds of storm |

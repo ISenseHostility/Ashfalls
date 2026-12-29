@@ -728,11 +728,11 @@
     ctx.putImageData(img, x0, y0);
   }
 
-  /** Falling ash: a few big flakes, more small ones. `mask` keeps them away from text. */
-  function flakes(ctx, x0, y0, w, h, seed, count, mask, cols = [C.a8, C.a6, C.a5]) {
+  /** Falling ash: a few big flakes, more small ones. `mask` keeps them away from text, `blow` moves them [right, down]. */
+  function flakes(ctx, x0, y0, w, h, seed, count, mask, cols = [C.a8, C.a6, C.a5], [right, down] = [0, 0]) {
     const rand = rng(seed);
     for (let k = 0; k < count; k++) {
-      const x = x0 + Math.floor(rand() * w), y = y0 + Math.floor(rand() * h), size = rand(), tone = rand();
+      const x = x0 + (Math.floor(rand() * w) + right + w) % w, y = y0 + (Math.floor(rand() * h) + down) % h, size = rand(), tone = rand();
       if (mask && (!mask(x, y) || !mask(x + 2, y + 2))) continue;
       const c = tone < 0.35 ? cols[0] : tone < 0.7 ? cols[1] : cols[2];
       px(ctx, x, y, c);
@@ -949,8 +949,27 @@
   }
 
 
+  /** The icon moves in icon.gif: this many frames, then it starts over. The first frame is icon.png. */
+  const ICON_FRAMES = 24;
+
+  /** A sine wave from -1 to 1 that fits `times` whole periods into the icon's loop. It is 0 on the first frame. */
+  function wave(f, times = 1) {
+    return Math.sin(2 * Math.PI * f * times / ICON_FRAMES);
+  }
+
+  /** Lets a flame breathe: every pixel of the glass takes over a brighter (up) or darker neighbour. Brightest last. */
+  function breathe(rows, up, levels = 'gGhw') {
+    if (!up) return rows;
+    const level = (x, y) => levels.indexOf(rows[y] && rows[y][x]);
+    return rows.map((row, y) => [...row].map((ch, x) => {
+      if (level(x, y) < 1) return ch; // the frame, and the dark corners of the glass
+      const near = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].map(([i, j]) => level(x + i, y + j)).filter((l) => l > 0);
+      return levels[up > 0 ? Math.max(...near) : Math.min(...near)];
+    }).join(''));
+  }
+
   /** The 32×32 mod icon: a lantern in the ash, glowing through the storm. */
-  function icon() {
+  function icon(f = 0) {
     const W = 32, H = 32;
     const sub = canvas(W, H);
     const c = sub.getContext('2d', { willReadFrequently: true });
@@ -960,12 +979,14 @@
 
     // The storm: rust sky, darker overhead, lit up around the lantern.
     vGradient(c, 0, 0, W, H, [C.r1, C.r2, C.r3, C.r4]);
-    glow(c, 16, 16.5, 17.5, [C.r4, '#7a4630', '#a05c31', '#c97f38', '#e8a24a'], inner);
-    flakes(c, 1, 1, 30, 22, 14, 26, (x, y) => inner(x, y) && (x < 8 || x > 23 || y < 4), [C.a8, C.a7, C.a6]);
+    const flame = Math.round(0.9 * wave(f) + 0.9 * wave(f, 3)); // -1..1: how high the flame burns
+    glow(c, 16, 16.5, 17.5 + flame * 0.9, [C.r4, '#7a4630', '#a05c31', '#c97f38', '#e8a24a'], inner);
+    flakes(c, 1, 1, 30, 22, 14, 26, (x, y) => inner(x, y) && (x < 8 || x > 23 || y < 4), [C.a8, C.a7, C.a6],
+      [Math.round(1.6 * wave(f)), Math.round(22 * f / ICON_FRAMES)]);
 
     // Ash drifted up around it.
     const drift = [24, 24, 24, 24, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 25, 25, 25, 24, 24, 23, 23, 23, 23];
-    const lamp = shaded([
+    const lamp = shaded(breathe([
       '.....####.....',
       '....#....#....',
       '....#....#....',
@@ -983,7 +1004,7 @@
       '#gGGGGGGGGGGg#',
       '##############',
       '.############.',
-    ], {
+    ], flame), {
       '#': { fill: C.iron, light: C.ironLight, dark: C.ironDark },
       g: { fill: C.lampDark }, G: { fill: C.lamp }, h: { fill: C.lampLight }, w: { fill: C.lampCore },
     }, { flat: 'gGhw' });
@@ -998,7 +1019,7 @@
         if (!inner(x, y)) continue;
         const k = y - drift[x], near = Math.abs(x - 15.5);
         let col = k === 0 ? C.a8 : k < 3 ? dither(x, y, 0.4, C.a7, C.a6) : dither(x, y, (k - 2) / 5, C.a6, C.a4);
-        if (near < 13) col = mix(col, C.lamp, Math.max(0, 0.5 - near * 0.035 - k * 0.05));
+        if (near < 13) col = mix(col, C.lamp, Math.max(0, 0.5 + flame * 0.07 - near * 0.035 - k * 0.05));
         px(c, x, y, col);
       }
     }
