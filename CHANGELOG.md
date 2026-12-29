@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0
+
+Worlds and settings from earlier versions carry on as they are.
+
+### Added
+
+- Translations: German, Dutch, French, Spanish, Brazilian Portuguese and Simplified Chinese
+- Item tag `ashfalls:ash_masks`: with a datapack, masks from other mods can keep Ash Lung away too
+
+### Fixed
+
+- NeoForge 26.x: with Sodium installed, ash fog covers the land again. Before, only the sky and mobs turned grey, and you could see as far as on a clear day
+
 ## 1.2.1
 
 ### Changed

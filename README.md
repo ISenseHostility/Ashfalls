@@ -43,6 +43,7 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 - **🧥 Ashen Cloak:** mobs notice you from 30% less far while you walk through a storm.
 - **🧱 Blocks for moody villages:** Ash Bricks, Smoked Glass, and Ashen Plaster with oak, spruce or dark oak beams.
 - **⚙️ Your rules:** 35 settings for how often storms come, how deep the ash gets, what it does to you and how it looks.
+- **💬 In your language:** English, German, Dutch, French, Spanish, Brazilian Portuguese and Simplified Chinese.
 - **🌐 Multi-loader:** the same features on Fabric, Forge and NeoForge, for Minecraft 1.20.1, 1.21.1 and 26.x (all **LTS**).
 
 <a name="storms"></a>
@@ -232,6 +233,8 @@ These need operator rights, or cheats in single player.
 
 - **Crops from other mods** are affected if they're in the block tag `#minecraft:crops`. An Ashstorm sets them back a stage but never withers them, because the mod only knows the seeds of vanilla crops.
 - **Lights from other mods** glow in ash fog too, if they're lanterns or torches. Add anything else that gives light to `#ashfalls:glows_in_fog`.
+- **Sodium** works, on all versions that both mods are made for: ash fog, grey plants and the glow of lanterns look the same as without it.
+- **Masks from other mods** can keep Ash Lung away too, if you add them to the item tag `#ashfalls:ash_masks`. They wear out in the ash like a Cloth Mask.
 - **Changing a tag:** use a datapack.
 
 | Block tag | What's in it |
@@ -239,6 +242,10 @@ These need operator rights, or cheats in single player.
 | `#ashfalls:ash_resistant_crops` | Crops that keep growing and never wither. Torchflowers and pitcher plants by default. |
 | `#ashfalls:ash_cannot_settle_on` | Blocks that never collect ash. Ice, magma blocks and barriers by default. |
 | `#ashfalls:glows_in_fog` | Blocks that glow in ash fog while they give light. Redstone torches, campfires, candles and jack o'lanterns by default. |
+
+| Item tag | What's in it |
+| --- | --- |
+| `#ashfalls:ash_masks` | Headgear that keeps Ash Lung away. The Cloth Mask by default. |
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/Ashfalls/issues).
 
@@ -259,6 +266,9 @@ A shovel clears it at once, and rain washes it away over time. You can also lowe
 
 **The storms are too much for me. Can I tone them down?**<br>
 Every effect has its own setting. You can also turn `enabled` off and only start storms by command, for example for an event on your server.
+
+**Does it work with Sodium?**<br>
+Yes. On NeoForge 26.x you need Ashfalls 1.3.0 or newer, because before that the fog left out the land.
 
 **Does it work with shader packs?**<br>
 That hasn't been tested yet. If storms look wrong with yours, please [open an issue](https://github.com/ISenseHostility/Ashfalls/issues) and say which one it is.
