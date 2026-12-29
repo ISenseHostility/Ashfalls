@@ -284,6 +284,7 @@ The finished jars land in `build/jars`. To build just one, use for example `./gr
 | [`src/`](src) | The mod: shared code, and folders for the parts that differ per loader or Minecraft version |
 | [`targets/`](targets) | One folder per jar. Its `gradle.properties` lists the source folders that go into it |
 | [`tools/`](tools) | Scripts that write the recipes, models, loot tables and tags (`generate_data.py`) and the textures (`generate_textures.py`). Change those, not the files they write. `publish_curseforge.py` uploads the jars |
+| [`test/`](test) | A test that plays the finished jars on real servers. Run it with `python3 test/servertest.py --accept-eula` |
 | [`branding/`](branding) | Logo, banner, diagrams, headers and badges, rendered from code |
 
 <details>
