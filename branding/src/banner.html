@@ -33,11 +33,9 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, vGradient, glow, draw, S, frame, scaled, heights, haze, flakes, ridge, volcano, plume, sun, ashGround, cottage, lampPost, mix, ready } = PX;
+  const { C, vGradient, glow, frame, heights, flakes, ridge, volcano, plume, sun, ashGround, cottage, lampPost, mix, sway, flicker, show } = PX;
   const W = 200, H = 64, SCALE = 8;
-  const art = canvas(W, H);
-  const c = art.getContext('2d', { willReadFrequently: true });
-
+  show(W, H, SCALE, (c) => {
   // The storm sky: charcoal overhead, rust where the light still gets through.
   vGradient(c, 0, 0, W, H, [C.r0, C.r1, C.r2, C.r3, C.r4, C.r5]);
   const inside = frame(c, W, H, 4, C.ink, null);
@@ -48,8 +46,9 @@
 
   // The volcano beyond the horizon, its plume leaning towards the village.
   plume(c, 180, 21, 118, 3, 3, 9, 5, inner, [C.r1, C.r2, '#3f2f2c', '#54423d']);
-  glow(c, 180, 40, 40, [C.r3, C.r4, '#6f4236', '#875040', '#a0604a'], inner);
-  glow(c, 180, 22, 12, ['#a0604a', '#b9593a', '#d9693a'], inner);
+  const rumble = sway(1.5); // how brightly the volcano burns
+  glow(c, 180, 40, 40 + 1.5 * rumble, [C.r3, C.r4, '#6f4236', '#875040', '#a0604a'], inner);
+  glow(c, 180, 22, 12 + 1.6 * rumble, ['#a0604a', '#b9593a', '#d9693a'], inner);
   plume(c, 181, 20, 150, 4, 2.5, 7, 11, inner, [C.a1, C.a2, C.a3, C.a4]);
   const far = heights(W, 23, 50, 2, 1.4), near = heights(W, 6, 53, 1, 1);
   volcano(c, 180, 53, 31, 26, inner);
@@ -60,27 +59,26 @@
   const lamp = { x: 57, y: 41 };
   const floor = heights(W, 17, 58, 1, 1, [[1, 72, 58]]);
   const air = (x, y) => inner(x, y) && y < floor[x] - 3;
-  glow(c, lamp.x, lamp.y, 22, [C.r4, '#73432f', '#94582f', '#bd7a35', '#e0a047'], air);
-  flakes(c, 2, 2, 196, 52, 40, 80, air, ['#8d7d78', '#75645f', '#5f4f4b']);
+  glow(c, lamp.x, lamp.y, 22 + 1.1 * flicker(), [C.r4, '#73432f', '#94582f', '#bd7a35', '#e0a047'], air);
+  flakes(c, 2, 2, 196, 52, 40, 80, air, ['#8d7d78', '#75645f', '#5f4f4b'], { fall: 0.25, wind: -0.1 });
 
   // Ash on the ground, warm where the light falls.
   const depth = heights(W, 9, 4, 1, 1, [[8, 40, 4]]);
   ashGround(c, 1, W - 1, H, floor, (x) => depth[x], inner, (x, y, col, k) => {
     const d = Math.abs(x - lamp.x);
-    return k < 3 && d < 17 ? mix(col, C.lamp, (1 - d / 17) * 0.55) : (k < 4 && x > 160 ? mix(col, C.ember, 0.12) : null);
+    return k < 3 && d < 17 ? mix(col, C.lamp, (1 - d / 17) * (0.55 + 0.06 * flicker())) : (k < 4 && x > 160 ? mix(col, C.ember, 0.12) : null);
   });
 
   cottage(c, 8, 55, { ash: 3 });
   lampPost(c, 45, 55, 17, false, 2);
 
   // Ash in front of everything, away from the text.
-  flakes(c, 2, 2, 70, 56, 3, 34, inner);
-  flakes(c, 150, 2, 48, 54, 8, 26, (x, y) => inner(x, y) && (x > 173 || y < 6) && Math.hypot(x - 180, y - 23) > 5);
-  flakes(c, 72, 2, 92, 8, 12, 10, inner, [C.a6, C.a5, C.a4]);
+  flakes(c, 2, 2, 70, 56, 3, 34, inner, undefined, { fall: 0.5, wind: -0.15 });
+  flakes(c, 150, 2, 48, 54, 8, 26, (x, y) => inner(x, y) && (x > 173 || y < 6) && Math.hypot(x - 180, y - 23) > 5, undefined, { fall: 0.5, wind: -0.15 });
+  flakes(c, 72, 2, 92, 8, 12, 10, inner, [C.a6, C.a5, C.a4], { fall: 0.25 });
 
   frame(c, W, H, 4, C.ink, null);
-  document.getElementById('art').prepend(scaled(art, SCALE));
-  ready();
+  }, 48);
 </script>
 </body>
 </html>
