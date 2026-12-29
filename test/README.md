@@ -21,6 +21,7 @@ For a part of it, use for example `--mc 26.4.1 --loader fabric --test storms ite
 | `looks` | A storm that comes by itself, and photos of everything the mod adds |
 | `restart` | The config file, and storms when the server restarts |
 | `upgrade` | A world and config from the last release, which it builds from the git history |
+| `sodium` | Fog, grey plants and the glow with Sodium, on the versions and loaders it's made for |
 | `singleplayer` | A world without a server |
 
 The tests also fail when the mod causes an error in a log. The logs and photos are in `build/servertest/<loader>-<version>`.

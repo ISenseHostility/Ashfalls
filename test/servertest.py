@@ -40,8 +40,8 @@ def run_test(target, test, jars, last_release):
     """Runs one test, and returns the names of the checks that failed."""
     report, began = Report(target, test.__name__.replace("_", "-")), time.time()
 
-    def start(config="", *, jars=jars, version=MOD["mod_version"], **options):
-        return Game(report, jars, version, config, **options)
+    def start(config="", *, jars=jars, version=MOD["mod_version"], sodium=False, **options):
+        return Game(report, jars, version, config, mods=[prepare.sodium(target)] if sodium else [], **options)
     try:
         test(start, last_release) if test is checks.upgrade else test(start)
     except Failure as error:

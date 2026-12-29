@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(FogRenderer.class)
+/** Goes before other mods, because Sodium copies the fog at the same point and has to get the one with ash in it. */
+@Mixin(value = FogRenderer.class, priority = 900)
 abstract class FogRendererMixin {
     @Inject(method = "setupFog", at = @At("RETURN"))
     private void ashfalls$closeIn(Camera camera, int renderDistance, DeltaTracker time, float darken, ClientLevel level,

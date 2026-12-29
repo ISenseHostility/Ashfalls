@@ -45,6 +45,8 @@ public final class AshContent {
     public static final TagKey<Block> ASH_CANNOT_SETTLE_ON = TagKey.create(Registries.BLOCK, Mc.id("ash_cannot_settle_on"));
     /** Datapack tag: blocks that glow in ash fog while they give light. Lanterns and torches always do. */
     public static final TagKey<Block> GLOWS_IN_FOG = TagKey.create(Registries.BLOCK, Mc.id("glows_in_fog"));
+    /** Datapack tag: headgear that keeps Ash Lung away. */
+    public static final TagKey<Item> ASH_MASKS = TagKey.create(Registries.ITEM, Mc.id("ash_masks"));
 
     public static Block ashLayer;
     public static Block ashBlock;

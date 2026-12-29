@@ -418,6 +418,7 @@ def tags(layer, plural, modern):
         plural_kind = kind if kind == "stairs" else kind + "s"
         blocks(f"minecraft:{plural_kind}", mod(name))
         items(f"minecraft:{plural_kind}", mod(name))
+    items(mod("ash_masks"), mod("cloth_mask"))
     if not plural:
         items("minecraft:head_armor", mod("cloth_mask"))
         items("minecraft:chest_armor", mod("ashen_cloak"))

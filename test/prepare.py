@@ -20,6 +20,10 @@ WORK = ROOT / "build/servertest"
 FABRIC_INSTALLER = "2.0.1"
 # Jars that also run somewhere else than their folder in targets/ says: folder, loader, Minecraft, version of the loader.
 ALSO_RUNS_ON = [("forge-1.20.1", "neoforge", "1.20.1", "47.1.106")]
+# Sodium replaces how the game draws the land. There's none for Forge, and none for NeoForge on 1.20.1.
+SODIUM = {"1.20.1": "0.5.13", "1.21.1": "0.8.15", "26.1.2": "0.9.4", "26.2": "0.9.4", "26.3": "0.9.4", "26.4.1": "0.9.4"}
+# What Sodium calls a Minecraft version, if it's something else.
+SODIUM_NAMES = {"26.4.1": "26.4"}
 # Seconds to wait before each new attempt at a download.
 PAUSES = (10, 60, 180)
 
@@ -210,11 +214,23 @@ def fabric_api(target):
     return download(f"https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/{version}/fabric-api-{version}.jar")
 
 
+def has_sodium(target):
+    return target.loader == "fabric" or target.loader == "neoforge" and target.minecraft != "1.20.1"
+
+
+def sodium(target):
+    minecraft = SODIUM_NAMES.get(target.minecraft, target.minecraft)
+    version = f"mc{minecraft}-{SODIUM[target.minecraft]}-{target.loader}"
+    return download(f"https://api.modrinth.com/maven/maven/modrinth/sodium/{version}/sodium-{version}.jar")
+
+
 def install(target):
     install_server(target)
     install_game(target)
     if target.loader == "fabric":
         fabric_api(target)
+    if has_sodium(target):
+        sodium(target)
 
 
 # ------------------------------------------------------------------------ previous release

@@ -56,12 +56,13 @@ class Report:
 class Game:
     """Starts with `with Game(...) as game:`, and stops the server and the game at the end."""
 
-    def __init__(self, report, jars, version, config="", *, client=True, keep=False, view=6, size=(854, 480), options=""):
+    def __init__(self, report, jars, version, config="", *, client=True, keep=False, view=6, size=(854, 480), options="", mods=()):
         """
         :param config: what's in ashfalls.toml, for the server and the player. None leaves out the file
         :param client: whether the game joins the server
         :param keep: whether the world and config of the last server stay
         :param options: more lines for the game's options.txt
+        :param mods: jars of other mods for the player
         """
         self.report, self.target, self.size = report, report.target, size
         self.minecraft = numbers(self.target.minecraft)
@@ -90,6 +91,8 @@ class Game:
                 (folder / "config" / self.config.name).unlink(missing_ok=True)
                 if config is not None:
                     (folder / "config" / self.config.name).write_text(config)
+        for mod in mods:
+            shutil.copy(mod, self.game_folder / "mods")
         if self.target.loader == "neoforge":
             (self.game_folder / "config/fml.toml").write_text("earlyWindowControl = false\n")
         if not keep:
@@ -260,6 +263,10 @@ class Game:
         """Nothing changes by itself any more: no time, no mobs, no weather."""
         self.rule("doDaylightCycle", "minecraft:advance_time", "false")
         self.rule("doMobSpawning", "minecraft:spawn_mobs", "false")
+        # Slimes that are there already would push the player around, or even win. This makes them leave.
+        self.command("difficulty peaceful")
+        time.sleep(1)
+        self.command("difficulty normal")
         self.command(f"time set {time_of_day}")
         self.command("weather clear")
 
@@ -329,7 +336,9 @@ class Game:
         self.check("the server's log is clean", not bad, "\n" + "\n".join(line[:300] for line in bad[:12]))
         if self.game:
             bad = [line for line in without_paths(self.game_text().splitlines()) if re.search(r"ashfalls|mixin", line, re.I)
-                   and re.search(r"\bERROR\b|\bWARN\b|\bFATAL\b|Exception|[Mm]issing|Unable|Failed", line)]
+                   and re.search(r"\bERROR\b|\bWARN\b|\bFATAL\b|Exception|[Mm]issing|Unable|Failed", line)
+                   # Sodium says on NeoForge that it leaves out a part of its own that's only for Fabric.
+                   and "Mixin config sodium-frapi.mixins.json" not in line]
             self.check("the game's log is clean", not bad, "\n" + "\n".join(line[:300] for line in bad[:12]))
 
     # ------------------------------------------------------------------------- what's in the jar

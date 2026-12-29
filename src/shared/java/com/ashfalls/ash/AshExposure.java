@@ -57,7 +57,7 @@ public final class AshExposure {
         boolean exposed = inAsh && isExposed(level, storm, player);
         if (exposed) {
             ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
-            if (head.is(AshContent.clothMask)) {
+            if (head.is(AshContent.ASH_MASKS)) {
                 if (player.tickCount % MASK_WEAR_TICKS == 0) {
                     Mc.wearOutMask(player, head);
                 }

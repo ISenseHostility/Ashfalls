@@ -3,13 +3,16 @@
 A check has a name that says what players would notice. Checks wait until something happens, with a generous limit, so a
 slow machine can't fail them. In the flat world the ground is at y=-61 and the first free block above it at y=-60.
 """
+import json
 import math
 import re
 import time
+import zipfile
 
 import numpy as np
 from PIL import Image
 
+import prepare
 import world
 
 GROUND = -61
@@ -41,6 +44,12 @@ def dig(game, x, y, z, tool="minecraft:iron_pickaxe"):
     game.put(0, -50, 0, "minecraft:chest")
     game.command(f"loot insert 0 -50 0 mine {x} {y} {z} {tool}")
     return game.command("data get block 0 -50 0 Items")
+
+
+def has_ash_lung(game):
+    data = game.player("data get entity {}")
+    # 1.20.1 saves effects as numbers, and Ash Lung is the only one without an end.
+    return "Duration: -1" in data if game.minecraft < (1, 20, 2) else "ash_lung" in data
 
 
 def attribute(game, name):
@@ -96,9 +105,7 @@ sound_volume = 0.5 # a comment behind a setting
             return sum(block(x, -60, z, "ashfalls:ash_block[natural=true]") for x, z in spots)
 
         def lung():
-            data = player("data get entity {}")
-            # 1.20.1 saves effects as numbers, and Ash Lung is the only one without an end.
-            return "Duration: -1" in data if game.minecraft < (1, 20, 2) else "ash_lung" in data
+            return has_ash_lung(game)
 
         def health():
             return number(player("data get entity {} Health"), r"data: ([\d.]+)f")
@@ -139,9 +146,10 @@ sound_volume = 0.5 # a comment behind a setting
         check_until("a Light Ashfall leaves 2 layers", lambda: any(
             block(x, -60, z, "ashfalls:ash_layer[layers=2]") for x, z in spots), 22)
         time.sleep(7)
-        check("a Light Ashfall never leaves 3 layers", all(
-            any(block(x, -60, z, state) for state in ("ashfalls:ash_layer[layers=2]", "ashfalls:ash_layer[layers=1]",
-                                                      "minecraft:air")) for x, z in spots))
+        # Ash is still falling, so this asks for what may never be there. What may be there can change between two questions.
+        too_deep = [*(f"ashfalls:ash_layer[layers={n}]" for n in range(3, 9)), "ashfalls:ash_block"]
+        check("a Light Ashfall never leaves 3 layers",
+              not any(block(x, -60, z, state) for x, z in spots for state in too_deep))
         check("no Ash Lung in a Light Ashfall", not lung())
         game.photo("light")
 
@@ -222,6 +230,8 @@ ashstorm_minutes = 0.25
 aftermath_minutes = 5
 [ash]
 build_up_speed = 0
+[difficulty]
+ash_lung_seconds = 5
 """) as game:
         c, player, block, put, check, check_until = (
             game.command, game.player, game.block, game.put, game.check, game.check_until)
@@ -234,6 +244,7 @@ build_up_speed = 0
             player(f"recipe take {{}} ashfalls:{recipe}")
             answer = player(f"recipe give {{}} ashfalls:{recipe}")
             check(f"the recipe {recipe} works", "Unlocked 1" in answer, answer)
+        languages(game)
         vane(game)
         cloak(game)
 
@@ -252,6 +263,7 @@ build_up_speed = 0
 
         potash(game)
         grey_plants(game)
+        masks(game)
         game.check_logs()
 
 
@@ -347,6 +359,48 @@ def cloak(game):
     player("tp {} 0.5 -60 0.5 0 20")
 
 
+def masks(game):
+    """A datapack makes a golden helmet work as a mask."""
+    player, check = game.player, game.check
+    pack = game.world / "datapacks/masks"
+    tag = pack / f"data/ashfalls/tags/item{'s' if game.minecraft < (1, 21) else ''}/ash_masks.json"
+    tag.parent.mkdir(parents=True)
+    tag.write_text('{"values": ["minecraft:golden_helmet"]}')
+    (pack / "pack.mcmeta").write_text(json.dumps({"pack": {
+        "description": "Test", "pack_format": 15, "supported_formats": [15, 9999], "min_format": 15, "max_format": 9999}}))
+    game.command("reload")
+    time.sleep(3)
+    player("gamemode survival {}")
+    player("effect give {} minecraft:resistance 600 4 true")
+    player("item replace entity {} armor.head with minecraft:golden_helmet")
+    player("tp {} 0.5 -60 -20.5 0 20")
+    game.command("ashfall start ashfall")
+    time.sleep(9)
+    # The next check shows that ash reaches the player here.
+    check("headgear from the tag ash_masks keeps Ash Lung away", not has_ash_lung(game))
+    player("item replace entity {} armor.head with minecraft:iron_helmet")
+    game.check_until("other helmets don't keep Ash Lung away", lambda: has_ash_lung(game), 15)
+    player("item replace entity {} armor.head with ashfalls:cloth_mask")
+    game.check_until("the Cloth Mask still works with such a datapack", lambda: not has_ash_lung(game), 15)
+    game.command("ashfall stop")
+    player("item replace entity {} armor.head with minecraft:air")
+    player("gamemode creative {}")
+    player("effect clear {}")
+
+
+def languages(game):
+    """Every translation has the same texts as the English one, with a place for the same words."""
+    with zipfile.ZipFile(game.jar) as jar:
+        texts = {name: json.loads(jar.read(f"assets/ashfalls/lang/{name}.json"))
+                 for name in game.files(r"assets/ashfalls/lang/(\w+)\.json")}
+    english = texts.pop("en_us")
+    game.check("there are translations", len(texts) >= 6, list(texts))
+    for name, found in texts.items():
+        wrong = [key for key in {*english, *found} if key not in english or not found.get(key, "").strip()
+                 or found[key].count("%s") != english[key].count("%s") or found[key].count("%") != english[key].count("%")]
+        game.check(f"the translation {name} is complete", not wrong, wrong)
+
+
 def potash(game):
     """Potash from dispensers and by hand: crops on Ashen Farmland at z=20, on normal farmland at z=28."""
     c, player, block, put, check = game.command, game.player, game.block, game.put, game.check
@@ -412,6 +466,8 @@ def grey_plants(game):
     for i, wood in enumerate(("oak", "spruce", "birch", "jungle")):
         c(f"fill {-4 + 2 * i} -60 47 {-3 + 2 * i} -58 47 minecraft:{wood}_leaves[persistent=true]")
     c("fill -8 -52 30 8 -52 62 minecraft:barrier")
+    # Nothing can push a spectator, and that would move the picture.
+    game.player("gamemode spectator {}")
     game.player("tp {} 0.0 -60 42.5 0 18")
     time.sleep(4)
     width, height = game.size
@@ -614,6 +670,70 @@ def glow_fabulous(start):
 def glow_off(start):
     """The glow when it's turned off."""
     glow(start, "off")
+
+
+# ------------------------------------------------------------------------------- other mods
+
+def sodium(start):
+    """Fog, grey plants and the glow of a lantern with Sodium, which draws the land in its own way."""
+    with start("""
+[storms]
+enabled = false
+ashfall_minutes = 20
+ashstorm_minutes = 0.25
+aftermath_minutes = 0
+[ash]
+build_up_speed = 0
+[client]
+particle_density = 0
+""", view=8, sodium=True) as game:
+        c, player, check = game.command, game.player, game.check
+        check("Sodium is running", "Loaded configuration file for Sodium" in game.game_text())
+        game.calm_world()
+        c("difficulty peaceful")
+        player("gamemode spectator {}")
+        # This comes first, because every storm leaves the plants grey for a while.
+        grey_plants(game)
+
+        # A white wall that's 32 blocks away, further than anyone sees in an Ashstorm.
+        c("time set 6000")
+        c("fill -40 -60 -32 40 -40 -32 minecraft:white_concrete")
+        player("tp {} 0.5 -58 0.5 180 0")
+        time.sleep(6)
+        width, height = game.size
+
+        def wall(name):
+            """The wall and the sky above it, as brightness from 0 to 255."""
+            picture = Image.open(game.photo(name)).convert("L")
+            return [float(np.asarray(picture.crop((width // 2 + 40, y, width // 2 + 200, y + 20))).mean())
+                    for y in (height // 2 - 40, 10)]
+        clear = wall("wall-clear")
+        c("ashfall start ashstorm")
+        seen = []
+        game.check_until("the land disappears in ash fog", lambda: seen.append(wall("wall-ash")) or
+                         abs(seen[-1][0] - seen[-1][1]) < 12 and seen[-1][0] < clear[0] - 40, 14, lambda: (clear, seen[-3:]))
+        c("ashfall stop")
+        game.check_until("the land is back after the storm", lambda: abs(wall("wall-back")[0] - clear[0]) < 12, 40)
+        c("fill -40 -60 -32 40 -40 -32 minecraft:air")
+
+        # A lantern at night, in a ring around it.
+        c("time set 18000")
+        player("tp {} 0.5 -59 -5.5 0 0")
+        c("fill 0 -60 2 0 -59 2 minecraft:oak_fence")
+        game.put(0, -58, 2, "minecraft:lantern")
+        y, x = np.mgrid[0:height, 0:width]
+        distance = np.hypot(x - width / 2, y - 248)
+        ring = (distance > 32) & (distance < 52) & (y < 240)
+
+        def warmth(name):
+            red, _, blue = np.median(np.asarray(Image.open(game.photo(name)).convert("RGB")).astype(float)[ring], axis=0)
+            return red - blue
+        time.sleep(4)
+        before = warmth("lantern-clear")
+        c("ashfall start ashfall")
+        game.check_until("a lantern glows in ash fog", lambda: warmth("lantern-ash") > before + 15, 25,
+                         lambda: (before, warmth("lantern-ash")))
+        game.check_logs()
 
 
 # ----------------------------------------------------------------------------------- photos
@@ -864,7 +984,9 @@ def tests_for(target, oldest, newest):
             tests.append(glow_off)
     if target.loader == "neoforge":
         tests.append(glow_fabulous)
+    if prepare.has_sodium(target):
+        tests.append(sodium)
     return tests
 
 
-ALL = (*EVERYWHERE, singleplayer, glow_off, glow_fabulous)
+ALL = (*EVERYWHERE, singleplayer, glow_off, glow_fabulous, sodium)
