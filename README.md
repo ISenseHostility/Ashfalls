@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="branding/banner.png" alt="Ashfalls: when the sky turns grey, the land goes under" width="100%">
+<img src="branding/banner.gif" alt="Ashfalls: when the sky turns grey, the land goes under" width="100%">
 
 [![Minecraft LTS: 1.20.1, 1.21.1, 26.x](https://img.shields.io/badge/Minecraft%20LTS-1.20.1%20%7C%201.21.1%20%7C%2026.x-f0632e?style=for-the-badge&labelColor=33221f)](#supported-versions)
 [![Loaders: Fabric, Forge, NeoForge](https://img.shields.io/badge/Loaders-Fabric%20%7C%20Forge%20%7C%20NeoForge-f0632e?style=for-the-badge&labelColor=33221f)](#installation)
@@ -21,14 +21,14 @@
 </div>
 
 <a name="about"></a>
-<img src="branding/headers/about.png" alt="About" width="100%">
+<img src="branding/headers/about.gif" alt="About" width="100%">
 
 **Ashfalls** brings volcanic ash storms to Minecraft. Every few days the sky turns rust-grey, the ground rumbles, and ash starts to fall. It buries roads and roofs, smothers crops, and swallows the view until only your lanterns show the way home.
 
 Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. What the ash leaves behind is worth it: **richer soil**, and a new set of moody building blocks.
 
 <a name="features"></a>
-<img src="branding/headers/features.png" alt="Features" width="100%">
+<img src="branding/headers/features.gif" alt="Features" width="100%">
 
 - **🌋 Three kinds of storm:** a Light Ashfall, an Ashfall or a full Ashstorm arrives every 5 to 10 in-game days, always with a minute of warning.
 - **🌫️ Ash that piles up:** it settles in layers under open sky, up to a full block deep. Three layers or more slow you down.
@@ -46,9 +46,9 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 - **🌐 Multi-loader:** the same features on Fabric, Forge and NeoForge, for Minecraft 1.20.1, 1.21.1 and 26.x (all **LTS**).
 
 <a name="storms"></a>
-<img src="branding/headers/storms.png" alt="Three kinds of storm" width="100%">
+<img src="branding/headers/storms.gif" alt="Three kinds of storm" width="100%">
 
-<img src="branding/storms.png" alt="Light Ashfall: 60% of storms, 5 minutes, 2 layers deep, you see 96 blocks far. Ashfall: 30% of storms, 10 minutes, 4 layers deep, 48 blocks. Ashstorm: 10% of storms, 15 minutes, a full block deep, 16 blocks." width="100%">
+<img src="branding/storms.gif" alt="Light Ashfall: 60% of storms, 5 minutes, 2 layers deep, you see 96 blocks far. Ashfall: 30% of storms, 10 minutes, 4 layers deep, 48 blocks. Ashstorm: 10% of storms, 15 minutes, a full block deep, 16 blocks." width="100%">
 
 | Storm | Chance | Length | Deepest ash | View | Crops outdoors | Ash Lung |
 | --- | :---: | :---: | :---: | :---: | --- | :---: |
@@ -57,9 +57,9 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 | **Ashstorm** | 10% | 15 min | 8 layers, a full block | 16 blocks | Stop growing and wither | Yes |
 
 <a name="how-a-storm-goes"></a>
-<img src="branding/headers/storm-day.png" alt="How a storm goes" width="100%">
+<img src="branding/headers/storm-day.gif" alt="How a storm goes" width="100%">
 
-<img src="branding/storm-day.png" alt="A minute of warning, then ash falls for 5 to 15 minutes, then a red sun and haze for half a day, then you dig out and find richer soil" width="100%">
+<img src="branding/storm-day.gif" alt="A minute of warning, then ash falls for 5 to 15 minutes, then a red sun and haze for half a day, then you dig out and find richer soil" width="100%">
 
 1. **A warning.** The sky turns rust-grey, the ground rumbles, and every Ash Vane swings into the wind. You have one minute to get inside.
 2. **Ash falls.** It settles in layers under open sky. Stay under cover, or wear a Cloth Mask.
@@ -71,7 +71,7 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 > Hang a lantern every 10 blocks or so along your paths. In an Ashstorm you only see 16 blocks far, but each lantern glows through the fog and leads you to the next.
 
 <a name="screenshots"></a>
-<img src="branding/headers/screenshots.png" alt="Screenshots" width="100%">
+<img src="branding/headers/screenshots.gif" alt="Screenshots" width="100%">
 
 <table>
 <tr>
@@ -89,7 +89,7 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 </table>
 
 <a name="blocks-and-items"></a>
-<img src="branding/headers/blocks-and-items.png" alt="Blocks and items" width="100%">
+<img src="branding/headers/blocks-and-items.gif" alt="Blocks and items" width="100%">
 
 | | Item | What it's for |
 | :---: | --- | --- |
@@ -106,7 +106,7 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 Ripening a crop with bone meal or Potash uses up one of the 3 harvests of Ashen Farmland, like growing it does.
 
 <a name="recipes"></a>
-<img src="branding/headers/recipes.png" alt="Recipes" width="100%">
+<img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
 <details>
 <summary><b>Show every recipe</b></summary>
@@ -133,7 +133,7 @@ Ripening a crop with bone meal or Potash uses up one of the 3 harvests of Ashen 
 The recipe book in the game shows every shape.
 
 <a name="installation"></a>
-<img src="branding/headers/installation.png" alt="Installation" width="100%">
+<img src="branding/headers/installation.gif" alt="Installation" width="100%">
 
 1. Install [Fabric](https://fabricmc.net/use/), [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/) for your Minecraft version.
 2. Download Ashfalls from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/ashfalls/files) and put the jar for that loader and version in your `mods` folder. The file name says which one it is: `ashfalls-<loader>-<mod version>+mc<minecraft version>.jar`.
@@ -142,7 +142,7 @@ The recipe book in the game shows every shape.
 For multiplayer, install it on the server and on every client, and keep them all on the same version of the mod.
 
 <a name="supported-versions"></a>
-<img src="branding/headers/supported-versions.png" alt="Supported versions" width="100%">
+<img src="branding/headers/supported-versions.gif" alt="Supported versions" width="100%">
 
 Minecraft 1.20.1, 1.21.1 and 26.x are long-term support (**LTS**) versions. They all have the same features, and all get new ones and bug fixes together.
 
@@ -156,7 +156,7 @@ Minecraft 1.20.1, 1.21.1 and 26.x are long-term support (**LTS**) versions. They
 | **1.20.1** | ✅ | ✅ | ✅ Use the Forge jar | **LTS** |
 
 <a name="configuration"></a>
-<img src="branding/headers/configuration.png" alt="Configuration" width="100%">
+<img src="branding/headers/configuration.gif" alt="Configuration" width="100%">
 
 The config file is created the first time you start the game, at `config/ashfalls.toml`, with an explanation above every setting. Change it and run `/ashfall reload`; you don't have to restart. If there's a mistake in the file, the log names the line, that setting uses its default, and the file stays as it is.
 
@@ -215,7 +215,7 @@ The config file is created the first time you start the game, at `config/ashfall
 </details>
 
 <a name="commands"></a>
-<img src="branding/headers/commands.png" alt="Commands" width="100%">
+<img src="branding/headers/commands.gif" alt="Commands" width="100%">
 
 These need operator rights, or cheats in single player.
 
@@ -228,7 +228,7 @@ These need operator rights, or cheats in single player.
 | `/ashfall reload` | Applies changes to the config file. |
 
 <a name="compatibility"></a>
-<img src="branding/headers/compatibility.png" alt="Compatibility" width="100%">
+<img src="branding/headers/compatibility.gif" alt="Compatibility" width="100%">
 
 - **Crops from other mods** are affected if they're in the block tag `#minecraft:crops`. An Ashstorm sets them back a stage but never withers them, because the mod only knows the seeds of vanilla crops.
 - **Lights from other mods** glow in ash fog too, if they're lanterns or torches. Add anything else that gives light to `#ashfalls:glows_in_fog`.
@@ -243,7 +243,7 @@ These need operator rights, or cheats in single player.
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/Ashfalls/issues).
 
 <a name="faq"></a>
-<img src="branding/headers/faq.png" alt="FAQ" width="100%">
+<img src="branding/headers/faq.gif" alt="FAQ" width="100%">
 
 **Can I add it to an existing world?**<br>
 Yes. The first storm arrives after 5 to 10 in-game days, or right away with `/ashfall start light`.
@@ -267,7 +267,7 @@ That hasn't been tested yet. If storms look wrong with yours, please [open an is
 The Forge jar. It runs on both.
 
 <a name="building-from-source"></a>
-<img src="branding/headers/building.png" alt="Building from source" width="100%">
+<img src="branding/headers/building.gif" alt="Building from source" width="100%">
 
 Gradle has to run on JDK 25. It downloads JDK 17 and 21 for the older Minecraft versions by itself.
 
@@ -308,10 +308,10 @@ If some files fail, start a new run and pick only the Minecraft version and load
 </details>
 
 <a name="support"></a>
-<img src="branding/headers/support.png" alt="Support" width="100%">
+<img src="branding/headers/support.gif" alt="Support" width="100%">
 
 Bugs, crashes and ideas go to the [issue tracker](https://github.com/ISenseHostility/Ashfalls/issues). Please include your Minecraft version, mod loader and a log if something crashed. What changed in each version is in the [changelog](CHANGELOG.md).
 
 Ashfalls is released under the [MIT License](LICENSE). You may use, change and share it, also in modpacks, as long as the license text stays with it.
 
-<img src="branding/footer.png" alt="Mind the ash" width="100%">
+<img src="branding/footer.gif" alt="Mind the ash" width="100%">

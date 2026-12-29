@@ -20,16 +20,16 @@
 <body>
 <div id="art"><div class="layer" id="labels"></div></div>
 <script>
-  const { C, canvas, px, vGradient, glow, draw, bevel, frame, scaled, heights, haze, flakes, sun, ashGround, cottage, lampPost, mix, ready } = PX;
+  const { C, canvas, px, vGradient, draw, bevel, frame, heights, haze, flakes, sun, ashGround, cottage, lampPost, mix, flicker, show } = PX;
   const SCALE = 8, W = 200, H = 80, PW = 60, PH = 46, GAP = 3, X0 = 5, Y0 = 5;
 
   const TIERS = [
     { name: 'Light Ashfall', color: '#ece5de', chance: '60%', time: '5 minutes', deep: '2 layers deep', view: 96,
-      sky: [C.r3, C.r4, C.r5, C.r6, C.r7], fog: '#8a5f4c', thick: 0.08, ash: 1, count: 34, sun: true },
+      sky: [C.r3, C.r4, C.r5, C.r6, C.r7], fog: '#8a5f4c', thick: 0.08, ash: 1, count: 34, fall: 0.35, wind: 0, sun: true },
     { name: 'Ashfall', color: '#ff9a66', chance: '30%', time: '10 minutes', deep: '4 layers deep', view: 48,
-      sky: [C.r2, C.r3, C.r3, C.r4, C.r5], fog: '#64473d', thick: 0.3, ash: 2, count: 90, sun: true },
+      sky: [C.r2, C.r3, C.r3, C.r4, C.r5], fog: '#64473d', thick: 0.3, ash: 2, count: 90, fall: 0.6, wind: -0.3, sun: true },
     { name: 'Ashstorm', color: '#f0632e', chance: '10%', time: '15 minutes', deep: 'A full block deep', view: 16,
-      sky: [C.r1, C.r1, C.r2, C.r2, C.r3], fog: '#3a2b28', thick: 0.62, ash: 4, count: 170, sun: false },
+      sky: [C.r1, C.r1, C.r2, C.r2, C.r3], fog: '#3a2b28', thick: 0.62, ash: 4, count: 170, fall: 0.9, wind: -1.3, sun: false },
   ];
 
   /** The same house in each storm: thicker air and deeper ash from left to right. */
@@ -41,7 +41,7 @@
     const hills = heights(PW, 21, 34, 2, 1.5);
     for (let x = 0; x < PW; x++) for (let y = hills[x]; y < PH; y++) px(c, x, y, C.r2);
     haze(c, 0, 0, PW, PH, t.fog, t.thick * 0.75);
-    flakes(c, 0, 0, PW, G, 50, Math.round(t.count * 0.5), all, [C.a4, C.a3, C.a3]);
+    flakes(c, 0, 0, PW, G, 50, Math.round(t.count * 0.5), all, [C.a4, C.a3, C.a3], { fall: t.fall * 0.6, wind: t.wind * 0.6 });
 
     const floor = heights(PW, 3, G + 1, 0, 0), bumps = heights(PW, 8, 0, 1, 1);
     ashGround(c, 0, PW, PH, floor, (x) => (x > 5 && x < 37 ? t.ash : Math.max(1, t.ash + (t.ash > 1 ? bumps[x] : 0))), all);
@@ -52,17 +52,17 @@
 
     // The fog swallows what is far from the light; the lantern glows through it.
     haze(c, 0, 0, PW, PH, t.fog, (x, y) => t.thick * Math.min(1, 0.35 + Math.hypot(x - lamp[0], y - lamp[1]) / 38));
-    const r = 9 + t.ash * 2.2;
+    const r = 9 + t.ash * 2.2 + 0.8 * flicker();
     haze(c, 0, 0, PW, PH, C.lamp, (x, y) => {
       const d = Math.hypot(x + 0.5 - lamp[0], y + 0.5 - lamp[1]);
       return d < 4.5 ? 0 : Math.max(0, 0.55 * (1 - Math.round(d) / r));
     });
     haze(c, 0, 0, PW, PH, C.lamp, (x, y) => (x > 21 && x < 32 && y > 27 && y < 39 ? t.thick * 0.3 : 0));
-    flakes(c, 0, 0, PW, PH - 2, 77, t.count, all, t.ash > 2 ? [C.a6, C.a5, C.a4] : [C.a8, C.a7, C.a5]);
+    flakes(c, 0, 0, PW, PH - 2, 77, t.count, all, t.ash > 2 ? [C.a6, C.a5, C.a4] : [C.a8, C.a7, C.a5], { fall: t.fall, wind: t.wind });
     return art;
   }
 
-  const art = canvas(W, H), c = art.getContext('2d');
+  show(W, H, SCALE, (c) => {
   vGradient(c, 0, 0, W, H, [C.r4, C.r3, C.r3, C.r2]);
   frame(c, W, H, 4, C.ink, null);
   for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.r6); px(c, x, H - 2, C.r0); }
@@ -71,6 +71,12 @@
     const x0 = X0 + i * (PW + 2 + GAP);
     draw(c, bevel(PW, PH, all1, { fill: C.r2, light: C.r5, dark: C.r1, outline: C.ink }), x0 - 1, Y0 - 1);
     c.drawImage(scene(t), x0, Y0);
+  });
+  frame(c, W, H, 4, C.ink, null);
+  }, 24);
+
+  TIERS.forEach((t, i) => {
+    const x0 = X0 + i * (PW + 2 + GAP);
     const label = document.createElement('div');
     label.className = 'tier';
     label.style.left = x0 * SCALE + 'px';
@@ -79,10 +85,6 @@
     document.getElementById('labels').appendChild(label);
   });
   function all1() { return true; }
-
-  frame(c, W, H, 4, C.ink, null);
-  document.getElementById('art').prepend(scaled(art, SCALE));
-  ready();
 </script>
 </body>
 </html>
