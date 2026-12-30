@@ -4,7 +4,12 @@ if (minecraft_version == '1.20.1') {
     apply plugin: 'net.neoforged.moddev.legacyforge'
 
     legacyForge {
-        version = "${minecraft_version}-${forge_version}"
+        enable {
+            forgeVersion = "${minecraft_version}-${forge_version}"
+            // It's on by default where CI is set, like on GitHub. All parameters of a constructor in the game then have
+            // the same name, and anonymous classes like those in AshContent don't compile.
+            disableRecompilation = false
+        }
         runs {
             client { client() }
             server { server(); programArgument '--nogui' }
