@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.1
+
+Update the server and every client together. Worlds and settings from earlier versions carry on as they are.
+
+### Fixed
+
+- Ash Layers that you place yourself stay the way you left them: rain no longer washes them away, and storms no longer bury them. Layers from before this update still count as fallen ash, so pick up and place again the ones you want to keep
+- Biomes and dimensions in the config also work without `minecraft:` in front. Before, `biomes = ["plains"]` meant that ash fell nowhere
+- Lists in the config can go over several lines, and biome tags can stand in single quotes
+- `/ashfall status` no longer promises a next storm while storms or the weather cycle are turned off
+
 ## 1.3.0
 
 Worlds and settings from earlier versions carry on as they are.

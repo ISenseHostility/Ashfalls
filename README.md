@@ -102,7 +102,7 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 | <img src="branding/items/smoked_glass.png" alt="" width="32" height="32"> | **Smoked Glass** | Tinted glass and panes. The block takes 4 levels off the light that passes through. Pick it up with Silk Touch. |
 | <img src="branding/items/ash_bricks.png" alt="" width="32" height="32"><img src="branding/items/chiseled_ash_bricks.png" alt="" width="32" height="32"> | **Ash Bricks** | With stairs, slabs, walls and a chiseled block. |
 | <img src="branding/items/ashen_plaster.png" alt="" width="32" height="32"><img src="branding/items/spruce_framed_ashen_plaster.png" alt="" width="32" height="32"><img src="branding/items/dark_oak_braced_ashen_plaster.png" alt="" width="32" height="32"> | **Ashen Plaster** | Plain, framed or braced, with oak, spruce or dark oak beams, for timber-framed houses. |
-| <img src="branding/items/ash_block.png" alt="" width="32" height="32"> | **Ash Block** | Ash packed into a block. It makes Ash Layers for decoration, too. |
+| <img src="branding/items/ash_block.png" alt="" width="32" height="32"> | **Ash Block** | Ash packed into a block. It makes Ash Layers for decoration, too. Rain and storms leave the ones you place alone. |
 
 Ripening a crop with bone meal or Potash uses up one of the 3 harvests of Ashen Farmland, like growing it does.
 
@@ -176,7 +176,7 @@ The config file is created the first time you start the game, at `config/ashfall
 | `light_ashfall_chance`, `ashfall_chance`, `ashstorm_chance` | `60`, `30`, `10` | How likely each kind of storm is, compared to the others. |
 | `light_ashfall_minutes`, `ashfall_minutes`, `ashstorm_minutes` | `5`, `10`, `15` | How long each kind lasts, in real minutes. |
 | `dimensions` | `["minecraft:overworld"]` | Dimensions that can have storms. |
-| `biomes` | `[]` | Biomes that ash falls in, as ids or `#tags`. Empty means every biome. |
+| `biomes` | `[]` | Biomes that ash falls in, as ids or `#tags`, like `["plains", "#is_forest"]`. Empty means every biome. |
 | `excluded_biomes` | `[]` | Biomes that never get ash. This wins over `biomes`. |
 
 **How ash settles** (`[ash]`)
@@ -185,7 +185,7 @@ The config file is created the first time you start the game, at `config/ashfall
 | --- | --- | --- |
 | `light_ashfall_max_layers`, `ashfall_max_layers`, `ashstorm_max_layers` | `2`, `4`, `8` | Deepest ash each kind of storm can leave. 8 layers are a full block. |
 | `build_up_speed` | `1` | How fast ash piles up. `2` is twice as fast, and `0` stops it from settling. |
-| `rain_clears_ash` | `true` | Whether rain and snow wash ash away, one layer at a time. |
+| `rain_clears_ash` | `true` | Whether rain and snow wash fallen ash away, one layer at a time. |
 | `foliage_recovery_days` | `2` | In-game days until grass and leaves have their colour back. `0` keeps them from turning grey. |
 
 **What storms do to crops, players and mobs** (`[difficulty]`)
@@ -225,7 +225,7 @@ These need operator rights, or cheats in single player.
 | `/ashfall start light`, `ashfall` or `ashstorm` | Starts a storm right away. |
 | `/ashfall warn light`, `ashfall` or `ashstorm` | Announces a storm, which starts a minute later. |
 | `/ashfall stop` | Ends the storm and the haze. |
-| `/ashfall status` | Shows the storm, or the time until the next one. |
+| `/ashfall status` | Shows the storm, or the time until the next one, or that storms are turned off. |
 | `/ashfall reload` | Applies changes to the config file. |
 
 <a name="compatibility"></a>
