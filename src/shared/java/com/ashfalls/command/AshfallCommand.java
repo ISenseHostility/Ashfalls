@@ -7,6 +7,7 @@ import com.ashfalls.storm.AshPlaces;
 import com.ashfalls.storm.Storm;
 import com.ashfalls.storm.StormLevel;
 import com.ashfalls.storm.StormPhase;
+import com.ashfalls.storm.StormTicker;
 import com.ashfalls.storm.StormTier;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -74,6 +75,8 @@ public final class AshfallCommand {
         Storm storm = StormLevel.get(source.getLevel());
         if (!AshPlaces.allows(source.getLevel())) {
             source.sendSuccess(() -> message("dimension", Mc.dimensionId(source.getLevel())), false);
+        } else if (storm.phase() == StormPhase.CALM && !StormTicker.mayStart(source.getLevel())) {
+            source.sendSuccess(() -> message("status.off"), false);
         } else if (storm.phase() == StormPhase.CALM) {
             String days = String.format(java.util.Locale.ROOT, "%.1f", Math.max(0, storm.ticksLeft()) / 24000.0);
             source.sendSuccess(() -> message("status.calm", days), false);

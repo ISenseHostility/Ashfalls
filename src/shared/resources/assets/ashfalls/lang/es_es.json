@@ -35,6 +35,7 @@
   "commands.ashfalls.none": "No hay ninguna tormenta que detener",
   "commands.ashfalls.dimension": "En %s nunca cae ceniza. El archivo de configuración indica las dimensiones en las que sí cae",
   "commands.ashfalls.status.calm": "El cielo está despejado. Próxima tormenta en unos %s días",
+  "commands.ashfalls.status.off": "El cielo está despejado. Las tormentas no empiezan solas, porque ellas o el ciclo del clima están desactivados",
   "commands.ashfalls.status.warning": "%s: llega en %s",
   "commands.ashfalls.status.active": "%s: quedan %s",
   "commands.ashfalls.status.aftermath": "%s: ya ha pasado. La bruma se disipa en %s",

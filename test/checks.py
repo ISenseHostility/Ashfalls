@@ -135,6 +135,36 @@ sound_volume = 0.5 # a comment behind a setting
             time.sleep(1)
             check_until(name, lambda: abs(attribute(game, "movement_speed") - speed) < 1e-4, 10,
                         lambda: attribute(game, "movement_speed"))
+
+        # Ash Layers that the player puts down in front of them, and a few more. They're there for the rest of the test.
+        player("item replace entity {} weapon.mainhand with ashfalls:ash_layer 5")
+        player("tp {} 0.5 -60 0.9 0 45")
+        time.sleep(1.5)
+        game.centre_mouse()
+
+        def stacked():
+            """How many layers the player has stacked. A slow game can take one click for a few."""
+            return next((n for n in range(1, 8) if block(0, -60, 2, f"ashfalls:ash_layer[layers={n}]")), 0)
+        for _ in range(6):
+            player("tp {} 0.5 -60 0.9 0 45")
+            time.sleep(.6)
+            game.click()
+            time.sleep(1.5)
+            if stacked() >= 2:
+                break
+        mine = stacked()
+        check("the player can stack Ash Layers", mine >= 2, mine)
+        game.photo("placed")
+        player("item replace entity {} weapon.mainhand with minecraft:air")
+        player("tp {} 0.5 -60 0.5 0 20")
+        for x in (0, 1, 2, 3):
+            put(x, -60, -12, "ashfalls:ash_layer[layers=2,natural=false]")
+
+        def placed():
+            """How many of the player's Ash Layers are as they were."""
+            return sum(block(x, -60, z, f"ashfalls:ash_layer[layers={layers},natural=false]")
+                       for x, z, layers in ((0, 2, mine), (0, -12, 2), (1, -12, 2), (2, -12, 2), (3, -12, 2)))
+        check("Ash Layers know that a player placed them", placed() == 5, placed())
         game.rule("randomTickSpeed", "minecraft:random_tick_speed", 30)
 
         # A Light Ashfall while it rains, because a storm has to stop the rain.
@@ -185,6 +215,7 @@ sound_volume = 0.5 # a comment behind a setting
             block(x, GROUND, 3, "ashfalls:ashen_farmland") and block(x, -60, 3, plant)
             for x, plant in ((10, "minecraft:poppy"), (9, "minecraft:attached_melon_stem"))), 20)
         check_until("ash gets a full block deep", lambda: deep() >= 2, 30)
+        check("a storm doesn't bury Ash Layers that a player placed", placed() == 5, placed())
         check("ash stays thin on leaves", block(-5, -56, -5, "ashfalls:ash_layer")
               and not any(block(-5, -56, -5, f"ashfalls:ash_layer[layers={n}]") for n in range(3, 9)))
         check("ash doesn't settle on ice", block(18, -59, -3, "minecraft:air") and block(18, -60, -3, "minecraft:ice"))
@@ -212,6 +243,7 @@ sound_volume = 0.5 # a comment behind a setting
         put(1, -60, -9, "ashfalls:ash_block")
         c("weather rain")
         check_until("rain washes ash away", lambda: deep() <= len(spots) - 3, 120)
+        check("rain leaves Ash Layers that a player placed", placed() == 5, placed())
         check("rain leaves an Ash Block that a player built", block(1, -60, -9, "ashfalls:ash_block[natural=false]"))
         player("gamemode creative {}")
         game.check_logs()
@@ -463,8 +495,6 @@ def potash(game):
 def grey_plants(game):
     """Grass and four kinds of leaves lose their colour in a storm and get it back in two days."""
     c, check = game.command, game.check
-    for i, wood in enumerate(("oak", "spruce", "birch", "jungle")):
-        c(f"fill {-4 + 2 * i} -60 47 {-3 + 2 * i} -58 47 minecraft:{wood}_leaves[persistent=true]")
     c("fill -8 -52 30 8 -52 62 minecraft:barrier")
     # Nothing can push a spectator, and that would move the picture.
     game.player("gamemode spectator {}")
@@ -489,6 +519,18 @@ def grey_plants(game):
         seen = []
         game.check_until(name, lambda: seen.append(colour(picture)) or good(seen[-1]), seconds, lambda: (green, seen[-3:]))
         return seen[-1]
+
+    def leaves():
+        """The places on screen where the leaves are."""
+        picture = Image.open(game.photo("plants-green")).convert("L")
+        return [np.asarray(picture.crop(box), dtype=int) for box in boxes[1:]]
+    bare = leaves()
+    for i, wood in enumerate(("oak", "spruce", "birch", "jungle")):
+        c(f"fill {-4 + 2 * i} -60 47 {-3 + 2 * i} -58 47 minecraft:{wood}_leaves[persistent=true]")
+    # The game draws them when it gets to it, and every later picture is compared with the one that's made now.
+    game.check_until("all leaves are on screen", lambda: all(
+        (abs(now - before) > 8).mean() > .3 for now, before in zip(leaves(), bare)), 40)
+    time.sleep(1)
     green = colour("plants-green")
     check("grass and leaves are green", green[0] > .3 and min(green) > .15, green)
     c("ashfall start ashstorm")
@@ -854,6 +896,7 @@ def restart(start):
         c("ashfall reload")
         now = settings_in(game.config.read_text())
         check("missing settings are added, and yours stays", now == {**defaults, "storms.min_days_between": "2"}, now)
+        lists(game)
         c("ashfall start ashfall")
         before = c("ashfall status")
         time.sleep(3)
@@ -872,6 +915,46 @@ def restart(start):
         check("the wait for the next storm goes on after a restart",
               abs(days_left(before) - days_left(after)) <= .2, (before, after))
         game.check_logs()
+
+
+def lists(game):
+    """Settings with a list, and what status says when no storm comes by itself. The flat world is all plains."""
+    c, check = game.command, game.check
+    c("forceload add 0 0")
+    game.put(4, -55, 4, "ashfalls:ash_vane")
+
+    def ash_falls(setting):
+        """Whether the Ash Vane, which only looks at its own biome, sees a storm coming."""
+        game.config.write_text(f"[storms]\n{setting}\n")
+        c("ashfall reload")
+        c("ashfall stop")
+        game.until(lambda: game.block(4, -55, 4, "ashfalls:ash_vane[storm=0]"), 8)
+        c("ashfall warn ashfall")
+        return game.until(lambda: game.block(4, -55, 4, "ashfalls:ash_vane[storm=2,warning=true]"), 4)
+    for name, setting, good in (
+            ("ash falls in a biome without minecraft: in front", 'biomes = ["plains"]', True),
+            ("ash doesn't fall in an excluded biome without minecraft: in front", 'excluded_biomes = ["plains"]', False),
+            ("ash falls in a dimension without minecraft: in front", 'dimensions = ["overworld"]', True),
+            ("a tag can stand in single quotes", "excluded_biomes = ['#minecraft:is_overworld'] # all of them", False),
+            ("a list can go over several lines",
+             'excluded_biomes = [ # none of these\n  "minecraft:desert",\n  # a comment\n  "#is_overworld", # but this one\n]', False),
+            ("a list without an end is left out", 'biomes = [\n  "desert",\nwarning_seconds = 30', True)):
+        check(name, ash_falls(setting) == good, setting)
+        if "several lines" in name:
+            now = settings_in(game.config.read_text())["storms.excluded_biomes"]
+            check("the file shows the full names", now == '["minecraft:desert", "#minecraft:is_overworld"]', now)
+    check("the setting after a list without an end still counts", 20 < seconds_left(c("ashfall status")) <= 30, c("ashfall status"))
+
+    game.config.write_text("[storms]\nenabled = false\n")
+    c("ashfall reload")
+    c("ashfall stop")
+    check("status says when storms are turned off", "don't start by themselves" in c("ashfall status"), c("ashfall status"))
+    game.config.write_text("")
+    c("ashfall reload")
+    check("status names the days again when they're on", days_left(c("ashfall status")) > 0, c("ashfall status"))
+    game.rule("doWeatherCycle", "minecraft:advance_weather", "false")
+    check("status says when the weather stands still", "don't start by themselves" in c("ashfall status"), c("ashfall status"))
+    game.rule("doWeatherCycle", "minecraft:advance_weather", "true")
 
 
 def upgrade(start, last_release):
@@ -941,6 +1024,8 @@ def upgrade(start, last_release):
         game.stop_server()
         after = world.blocks(game.world)
         lost = [(place, state) for place, state in before.items() if place not in after]
+        check("old Ash Layers count as fallen ash", any("ash_layer[" in state for state in before.values()) and all(
+            "natural=true" in after.get(place, "") for place, state in before.items() if "ash_layer[" in state))
         check("no block is lost on disk", not lost, (len(before), len(lost), lost[:3]))
 
 

@@ -155,8 +155,9 @@ public final class AshConfig {
     private static boolean read(String text) {
         boolean valid = true;
         String section = "";
-        for (String raw : text.split("\\R")) {
-            String line = withoutComment(raw).strip();
+        String[] lines = text.split("\\R");
+        for (int i = 0; i < lines.length; i++) {
+            String line = withoutComment(lines[i]).strip();
             if (line.isEmpty()) {
                 continue;
             }
@@ -169,6 +170,15 @@ public final class AshConfig {
                 Ashfalls.LOG.warn("Ignoring a line in ashfalls.toml that is not a setting: {}", line);
                 valid = false;
                 continue;
+            }
+            // A list may go on over the next lines. If its end is missing, only this setting is lost.
+            while (line.substring(equals + 1).strip().startsWith("[") && !line.endsWith("]") && i + 1 < lines.length) {
+                String more = withoutComment(lines[i + 1]).strip();
+                if (more.startsWith("[") || more.contains("=")) {
+                    break;
+                }
+                line += more;
+                i++;
             }
             String key = section + "." + line.substring(0, equals).strip();
             Entry<?> entry = ENTRIES.get(key);
@@ -185,12 +195,14 @@ public final class AshConfig {
 
     /** Cuts off a comment, but not the # of a biome tag inside quotes. */
     private static String withoutComment(String line) {
-        boolean quoted = false;
+        char quote = 0;
         for (int i = 0; i < line.length(); i++) {
             char c = line.charAt(i);
-            if (c == '"') {
-                quoted = !quoted;
-            } else if (c == '#' && !quoted) {
+            if (quote != 0) {
+                quote = c == quote ? 0 : quote;
+            } else if (c == '"' || c == '\'') {
+                quote = c;
+            } else if (c == '#') {
                 return line.substring(0, i);
             }
         }
@@ -256,6 +268,7 @@ public final class AshConfig {
         });
     }
 
+    /** A list of ids and #tags. Those without a namespace are Minecraft's, as in commands. */
     private static Entry<List<String>> list(String key, List<String> fallback, String comment) {
         return add(new Entry<>(key, fallback, comment, null) {
             @Override
@@ -267,7 +280,7 @@ public final class AshConfig {
                 for (String part : text.substring(1, text.length() - 1).split(",")) {
                     String value = part.strip().replaceAll("^[\"']|[\"']$", "");
                     if (!value.isEmpty()) {
-                        values.add(value);
+                        values.add(withNamespace(value));
                     }
                 }
                 return List.copyOf(values);
@@ -282,6 +295,13 @@ public final class AshConfig {
                 return out.append(']').toString();
             }
         });
+    }
+
+    private static String withNamespace(String id) {
+        if (id.contains(":")) {
+            return id;
+        }
+        return id.startsWith("#") ? "#minecraft:" + id.substring(1) : "minecraft:" + id;
     }
 
     private static String plain(double value) {

@@ -101,7 +101,7 @@ public final class AshFall {
         BlockState layer = AshContent.ashLayer.defaultBlockState();
         if (there.is(AshContent.ashLayer)) {
             int layers = there.getValue(AshLayerBlock.LAYERS);
-            if (layers >= max) {
+            if (layers >= max || !there.getValue(AshLayerBlock.NATURAL)) {
                 return;
             }
             replace(level, top, there, AshLayerBlock.withLayers(layers + 1));
@@ -116,6 +116,9 @@ public final class AshFall {
         }
         BlockState there = level.getBlockState(top);
         if (there.is(AshContent.ashLayer)) {
+            if (!there.getValue(AshLayerBlock.NATURAL)) {
+                return;
+            }
             int layers = there.getValue(AshLayerBlock.LAYERS);
             level.setBlockAndUpdate(top, layers > 1 ? AshLayerBlock.withLayers(layers - 1) : Blocks.AIR.defaultBlockState());
             return;

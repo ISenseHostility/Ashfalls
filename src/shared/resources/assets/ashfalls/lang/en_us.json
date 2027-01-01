@@ -35,6 +35,7 @@
   "commands.ashfalls.none": "There is no storm to stop",
   "commands.ashfalls.dimension": "Ash never falls in %s. The config file lists the dimensions where it does",
   "commands.ashfalls.status.calm": "The sky is clear. Next storm in about %s days",
+  "commands.ashfalls.status.off": "The sky is clear. Storms don't start by themselves, because they or the weather cycle are turned off",
   "commands.ashfalls.status.warning": "%s arrives in %s",
   "commands.ashfalls.status.active": "%s, %s left",
   "commands.ashfalls.status.aftermath": "%s has passed. The haze clears in %s",

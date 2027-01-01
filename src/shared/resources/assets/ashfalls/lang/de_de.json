@@ -35,6 +35,7 @@
   "commands.ashfalls.none": "Es gibt keinen Sturm, der beendet werden kann",
   "commands.ashfalls.dimension": "In %s fällt nie Asche. In der Konfigurationsdatei stehen die Dimensionen, in denen sie fällt",
   "commands.ashfalls.status.calm": "Der Himmel ist klar. Nächster Sturm in etwa %s Tagen",
+  "commands.ashfalls.status.off": "Der Himmel ist klar. Stürme beginnen nicht von selbst, weil sie oder der Wetterwechsel ausgeschaltet sind",
   "commands.ashfalls.status.warning": "%s kommt in %s",
   "commands.ashfalls.status.active": "%s, noch %s",
   "commands.ashfalls.status.aftermath": "%s ist vorbei. Der Dunst verzieht sich in %s",

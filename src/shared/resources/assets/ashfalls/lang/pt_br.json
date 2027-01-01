@@ -35,6 +35,7 @@
   "commands.ashfalls.none": "Não há nenhuma tempestade para parar",
   "commands.ashfalls.dimension": "Nunca caem cinzas em %s. O arquivo de configuração lista as dimensões em que elas caem",
   "commands.ashfalls.status.calm": "O céu está limpo. Próxima tempestade em cerca de %s dias",
+  "commands.ashfalls.status.off": "O céu está limpo. As tempestades não começam sozinhas, porque elas ou o ciclo do clima estão desativados",
   "commands.ashfalls.status.warning": "%s: chega em %s",
   "commands.ashfalls.status.active": "%s: faltam %s",
   "commands.ashfalls.status.aftermath": "%s: já passou. A névoa se dissipa em %s",

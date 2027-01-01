@@ -35,6 +35,7 @@
   "commands.ashfalls.none": "Er is geen storm om te stoppen",
   "commands.ashfalls.dimension": "In %s valt nooit as. In het configuratiebestand staan de dimensies waar dat wel gebeurt",
   "commands.ashfalls.status.calm": "De lucht is helder. Volgende storm over ongeveer %s dagen",
+  "commands.ashfalls.status.off": "De lucht is helder. Stormen beginnen niet vanzelf, omdat ze of de weerwisselingen uitstaan",
   "commands.ashfalls.status.warning": "%s komt over %s",
   "commands.ashfalls.status.active": "%s, nog %s",
   "commands.ashfalls.status.aftermath": "%s is voorbij. De nevel trekt op over %s",

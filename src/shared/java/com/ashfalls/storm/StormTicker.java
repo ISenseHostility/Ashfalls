@@ -22,14 +22,18 @@ public final class StormTicker {
         this.level = level;
     }
 
+    /** Whether storms start on their own here. They wait while the weather stands still. */
+    public static boolean mayStart(ServerLevel level) {
+        return AshConfig.STORMS_ENABLED.get() && Mc.weatherAdvances(level);
+    }
+
     public void tick(Storm storm) {
         boolean allowed = AshPlaces.allows(level);
         if (!allowed && (storm.phase() != StormPhase.CALM || storm.grey() > 0)) {
             storm.forget(level.getRandom());
         }
         if (allowed) {
-            boolean mayStart = AshConfig.STORMS_ENABLED.get() && Mc.weatherAdvances(level);
-            storm.tick(level.getRandom(), dayTicks(), mayStart);
+            storm.tick(level.getRandom(), dayTicks(), mayStart(level));
             if (storm.isActive() && level.isRaining()) {
                 Mc.stopRain(level, storm.ticksLeft());
             }

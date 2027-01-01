@@ -35,6 +35,7 @@
   "commands.ashfalls.none": "Il n'y a aucune tempête à arrêter",
   "commands.ashfalls.dimension": "La cendre ne tombe jamais dans %s. Le fichier de configuration indique les dimensions où elle tombe",
   "commands.ashfalls.status.calm": "Le ciel est dégagé. Prochaine tempête dans environ %s jours",
+  "commands.ashfalls.status.off": "Le ciel est dégagé. Les tempêtes ne commencent pas d'elles-mêmes, car elles ou le cycle météo sont désactivés",
   "commands.ashfalls.status.warning": "%s : arrivée dans %s",
   "commands.ashfalls.status.active": "%s : encore %s",
   "commands.ashfalls.status.aftermath": "%s : c'est passé. La brume se dissipe dans %s",

@@ -35,6 +35,7 @@
   "commands.ashfalls.none": "当前没有可停止的风暴",
   "commands.ashfalls.dimension": "%s不会落下火山灰。配置文件中列出了会落灰的维度",
   "commands.ashfalls.status.calm": "天空晴朗。下一场风暴大约在%s天后到来",
+  "commands.ashfalls.status.off": "天空晴朗。风暴不会自行开始，因为风暴或天气变化已关闭",
   "commands.ashfalls.status.warning": "%s将在%s后到来",
   "commands.ashfalls.status.active": "%s，剩余%s",
   "commands.ashfalls.status.aftermath": "%s已经过去。雾霾将在%s后散去",
