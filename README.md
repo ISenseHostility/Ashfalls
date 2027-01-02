@@ -35,6 +35,7 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 - **🌧️ Ways to clear it:** a shovel removes ash at once and gives you Ash Piles. Rain washes it away layer by layer.
 - **🌾 Crops need a roof:** under open sky they stop growing while ash falls, and an Ashstorm withers them. Any roof will do, even glass or leaves.
 - **🌱 Richer soil afterwards:** ash turns farmland into Ashen Farmland, where crops grow 25% faster for the next 3 harvests.
+- **🧑‍🌾 Villages recover:** farmer villagers clear Withered Crops once the ash has stopped falling, and plant their fields again.
 - **😷 Ash Lung:** after a minute in the open during an Ashfall or Ashstorm, you heal more slowly and sprinting makes you hungrier. Wear a Cloth Mask or get under cover.
 - **🏮 Lanterns in the fog:** lanterns, torches, campfires, candles and jack o'lanterns glow in ash fog, more so the thicker it gets, so a lit path is easier to follow.
 - **🍂 A grey land:** grass and leaves lose their colour while ash falls and get it back over the next 2 days.
@@ -42,7 +43,7 @@ Then the wind drops, a dim red sun hangs in the haze, and you dig yourself out. 
 - **🧭 Ash Vane:** it points into the wind of a coming storm and gives off a redstone signal, so you can close shutters or ring a bell in time.
 - **🧥 Ashen Cloak:** mobs notice you from 30% less far while you walk through a storm.
 - **🧱 Blocks for moody villages:** Ash Bricks, Smoked Glass, and Ashen Plaster with oak, spruce or dark oak beams.
-- **⚙️ Your rules:** 35 settings for how often storms come, how deep the ash gets, what it does to you and how it looks.
+- **⚙️ Your rules:** 36 settings for how often storms come, how deep the ash gets, what it does to you and how it looks.
 - **💬 In your language:** English, German, Dutch, French, Spanish, Brazilian Portuguese and Simplified Chinese.
 - **🌐 Multi-loader:** the same features on Fabric, Forge and NeoForge, for Minecraft 1.20.1, 1.21.1 and 26.x (all **LTS**).
 
@@ -196,6 +197,7 @@ The config file is created the first time you start the game, at `config/ashfall
 | `ashstorms_damage_crops` | `true` | Ashstorms set crops under open sky back and wither them. |
 | `crop_damage_chance` | `0.35` | Chance that ash landing on a crop in an Ashstorm damages it. |
 | `ashen_farmland_growth_bonus` | `0.25` | Extra growth on Ashen Farmland. `0.25` is 25% faster. |
+| `farmers_clear_withered_crops` | `true` | Whether farmer villagers clear withered wheat, carrots, potatoes and beetroots once the ash stops, and plant again. |
 | `ash_lung` | `true` | Whether breathing ash without a Cloth Mask causes Ash Lung. |
 | `ash_lung_seconds` | `60` | Seconds in the open before Ash Lung sets in. It clears twice as fast under cover. |
 | `deep_ash_slows_players` | `true` | Whether 3 or more layers of ash slow players by 15%. |
@@ -260,6 +262,9 @@ Yes. In multiplayer, install it on the server and on every client.
 
 **How do I keep my farm alive?**<br>
 Put a roof over it. Glass and leaves work too, so the crops still get light.
+
+**What happens to village farms?**<br>
+Crops under open sky wither in an Ashstorm, like yours do. Farmers clear the withered wheat, carrots, potatoes and beetroots afterwards and plant them again. That needs the game rule for mob griefing to be on, like all their work in the field. Withered melon and pumpkin stems are up to you.
 
 **How do I get rid of all that ash?**<br>
 A shovel clears it at once, and rain washes it away over time. You can also lower `ashstorm_max_layers` or `build_up_speed` in the config.

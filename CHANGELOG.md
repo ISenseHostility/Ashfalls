@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.0
+
+Worlds and settings from earlier versions carry on as they are.
+
+### Added
+
+- Farmer villagers clear up after an Ashstorm: once the ash has stopped falling, they take out withered wheat, carrots, potatoes and beetroots and plant again. They leave withered melon and pumpkin stems to you
+- Setting `farmers_clear_withered_crops` turns that off
+
+### Fixed
+
+- Farmer villagers keep working when ash has turned their whole field into Ashen Farmland. Before, they no longer saw it as a field, and stopped harvesting and planting
+
 ## 1.3.1
 
 Update the server and every client together. Worlds and settings from earlier versions carry on as they are.
