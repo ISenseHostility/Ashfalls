@@ -4,6 +4,7 @@ import java.util.Locale;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
@@ -32,6 +33,11 @@ public enum WitheredSeed implements StringRepresentable {
             }
         }
         return null;
+    }
+
+    /** Villagers never plant stems, so clearing those would empty the field for good. */
+    public boolean isPlantedByVillagers() {
+        return crop instanceof CropBlock;
     }
 
     @Override

@@ -7,8 +7,10 @@
     "BlockStateBaseMixin",
     "BoneMealItemMixin",
     "FoodDataMixin",
+    "HarvestFarmlandMixin",
     "LivingEntityMixin",
     "MobMixin",
+    "SecondaryPoiSensorMixin",
     "ServerLevelMixin"
   ],
   "client": [

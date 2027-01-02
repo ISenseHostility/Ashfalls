@@ -9,8 +9,10 @@
     "BoneMealItemMixin",
     "CropBlockMixin",
     "FoodDataMixin",
+    "HarvestFarmlandMixin",
     "LivingEntityMixin",
     "MobMixin",
+    "SecondaryPoiSensorMixin",
     "ServerLevelMixin"
   ],
   "client": [

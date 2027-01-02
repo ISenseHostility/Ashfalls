@@ -65,6 +65,8 @@ public final class AshConfig {
             "Chance that ash landing on a crop during an Ashstorm damages it.");
     public static final Entry<Double> ASHEN_FARMLAND_BONUS = number("difficulty.ashen_farmland_growth_bonus", 0.25, 0, 1,
             "Extra growth on Ashen Farmland. 0.25 means crops grow 25% faster.");
+    public static final Entry<Boolean> FARMERS_CLEAR = bool("difficulty.farmers_clear_withered_crops", true,
+            "Farmer villagers clear withered wheat, carrots, potatoes and beetroots once the ash stops, and plant again.");
     public static final Entry<Boolean> ASH_LUNG = bool("difficulty.ash_lung", true,
             "Breathing ash without a Cloth Mask causes Ash Lung in an Ashfall or Ashstorm.");
     public static final Entry<Integer> ASH_LUNG_SECONDS = integer("difficulty.ash_lung_seconds", 60, 1, 3600,

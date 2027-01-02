@@ -296,6 +296,8 @@ ash_lung_seconds = 5
         potash(game)
         grey_plants(game)
         masks(game)
+        # The last one, because its storm leaves the plants grey.
+        farmers(game)
         game.check_logs()
 
 
@@ -490,6 +492,63 @@ def potash(game):
     c("item replace block 14 -60 0 container.0 with ashfalls:ash_pile 2")
     c("item replace block 14 -60 0 container.1 with minecraft:coal")
     game.check_until("a furnace makes Potash", lambda: '"ashfalls:potash"' in c("data get block 14 -60 0 Items"), 30)
+
+
+def farmers(game):
+    """Two pens without normal farmland: in one farmers have seeds and an empty field, in the other a withered field."""
+    c, block, put, check = game.command, game.block, game.put, game.check
+    amount = "Count:5b" if game.minecraft < (1, 20, 5) else "count:5"
+    seeds = f'{{id:"minecraft:wheat_seeds",{amount}}}'
+    empty, withered = [(-29, -3), (-28, -3), (-27, -3)], [(-29, -15), (-28, -15), (-27, -15)]
+    for z in (-3, -15):
+        c(f"fill -31 -60 {z - 2} -25 -58 {z + 2} minecraft:glass")
+        c(f"fill -30 -60 {z - 1} -26 -58 {z + 1} minecraft:air")
+        c(f"fill -29 {GROUND} {z} -27 {GROUND} {z} ashfalls:ashen_farmland[harvests=3,moisture=7]")
+        # In the walls, because villagers who jump off a composter trample the field.
+        for x in (-31, -25):
+            put(x, -60, z, "minecraft:composter")
+    for (x, z), crop in zip(withered, ("wheat", "carrots", "melon")):
+        put(x, -60, z, f"ashfalls:withered_crops[seed={crop}]")
+
+    def setting(value):
+        settings = game.config.read_text()
+        game.config.write_text(re.sub(r"(farmers_clear_withered_crops = )\w+", rf"\g<1>{value}", settings))
+        c("ashfall reload")
+
+    def still_withered():
+        return [block(x, -60, z, "ashfalls:withered_crops") for x, z in withered]
+
+    def replanted():
+        """The first two spots have a young crop. Which one depends on the seed that the farmer picks first."""
+        return all(any(block(x, -60, z, f"minecraft:{crop}[age=0]") for crop in ("wheat", "carrots")) for x, z in withered[:2])
+
+    def seen(field):
+        """What grows there, whether it still stands on Ashen Farmland, and what the farmers carry."""
+        return ([next((crop for crop in ("air", "wheat", "carrots") if block(x, -60, z, f"minecraft:{crop}")), "?") for x, z in field],
+                [block(x, GROUND, z, "ashfalls:ashen_farmland") for x, z in field],
+                c("execute as @e[tag=farmer] run data get entity @s Inventory"))
+
+    def hire(z, more=""):
+        """Two farmers, because each of them decides at random what to do next. Only summoned ones need CanPickUpLoot."""
+        for side in (-1, 1):
+            c(f"summon minecraft:villager -27.5 -60 {z + side + .5} {{PersistenceRequired:1b,CanPickUpLoot:1b,Xp:1,Tags:[\"farmer\"],{more}"
+              "VillagerData:{profession:\"minecraft:farmer\",level:2,type:\"minecraft:plains\"}}")
+    setting("false")
+    hire(-15)
+    hire(-3, f"Inventory:[{seeds}],")
+    game.check_until("farmers plant on a field of only Ashen Farmland",
+                     lambda: all(block(x, -60, z, "minecraft:wheat") for x, z in empty), 180,
+                     lambda: seen(empty))
+    check("farmers leave Withered Crops alone when that's turned off", still_withered() == [True] * 3, still_withered())
+    c("ashfall start ashfall")
+    setting("true")
+    time.sleep(20)
+    check("farmers don't clear Withered Crops while ash falls on them", still_withered() == [True] * 3, still_withered())
+    c("ashfall stop")
+    game.check_until("farmers clear Withered Crops after a storm and plant again", replanted, 180, lambda: seen(withered))
+    check("farmers leave withered melon stems, which they can't plant", still_withered()[2])
+    c("kill @e[tag=farmer]")
+    c("kill @e[type=minecraft:item]")
 
 
 def grey_plants(game):
@@ -891,7 +950,7 @@ def restart(start):
         check("the log names the setting with a mistake", "storms.ashfall_chance" in log and "invalid" in log)
         check("the file with the mistake stays as it is", game.config.read_text() == wrong)
         defaults = default_settings(game)
-        check("a missing file is written with every setting", len(defaults) >= 35, defaults)
+        check("a missing file is written with every setting", len(defaults) >= 36, defaults)
         game.config.write_text("[storms]\nmin_days_between = 2\n")
         c("ashfall reload")
         now = settings_in(game.config.read_text())

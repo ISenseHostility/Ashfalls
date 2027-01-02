@@ -87,10 +87,23 @@ public final class AshCrops {
     /** Whether a crop should skip this growth tick because ash is falling on it. */
     public static boolean isSmothered(ServerLevel level, BlockPos pos, BlockState crop) {
         return AshConfig.CROPS_STOP.get()
-                && StormLevel.get(level).isActive()
                 && !crop.is(AshContent.ASH_RESISTANT_CROPS)
+                && isAshFallingOn(level, pos);
+    }
+
+    private static boolean isAshFallingOn(ServerLevel level, BlockPos pos) {
+        return StormLevel.get(level).isActive()
                 && AshPlaces.isOpen(level, pos)
                 && AshPlaces.allows(level, pos);
+    }
+
+    /** Whether a farmer villager may clear this spot. New crops would only wither again while ash still falls on it. */
+    public static boolean canFarmerClear(ServerLevel level, BlockPos pos) {
+        BlockState crop = level.getBlockState(pos);
+        return crop.is(AshContent.witheredCrops)
+                && AshConfig.FARMERS_CLEAR.get()
+                && crop.getValue(WitheredSeed.PROPERTY).isPlantedByVillagers()
+                && !isAshFallingOn(level, pos);
     }
 
     /** Gives crops on Ashen Farmland their extra growth, and uses up a harvest once they ripen. */
